@@ -17,16 +17,13 @@ const PILLAR_ICONS = {
   trato: Handshake,
 };
 
-export default function PreviewProcess() {
+export default function Process() {
   const { t, dict } = useI18n();
   const steps = dict.process.steps;
   const pillars = dict.process.pillars;
 
   return (
-    <section
-      id="proceso"
-      className="relative scroll-mt-28 py-20 sm:py-28"
-    >
+    <section id="proceso" className="relative scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-700 dark:text-indigo-300">

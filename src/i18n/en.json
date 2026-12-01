@@ -1,14 +1,7 @@
 {
   "meta": {
-    "title": "Stage 2 Preview · Mirez Studio",
-    "description": "We build clear, fast business websites and self-managed product catalogs with WhatsApp ordering. Clean design, mobile-first performance, and full control."
-  },
-  "previewBanner": {
-    "ariaLabel": "Isolated preview environment notice",
-    "badge": "Isolated preview",
-    "title": "Stage 2 visual proposal",
-    "unchangedNote": "(the main landing page was not modified)",
-    "backToCurrent": "Back to current version"
+    "title": "Mirez Studio — Business websites & manageable catalogs",
+    "description": "We build clear, fast business websites and self-managed product catalogs with WhatsApp ordering. Modern design built for daily use."
   },
   "nav": {
     "ariaLabel": "Main navigation",
@@ -185,14 +178,14 @@
     "copied": "Email copied",
     "copyAriaPrefix": "Copy",
     "copiedAnnouncement": "Email address copied to clipboard.",
-    "copyright": "Mirez Studio. Business websites and manageable catalogs.",
-    "backToCurrent": "Back to current version"
+    "copyright": "Mirez Studio. Business websites and manageable catalogs."
   },
   "modal": {
-    "badge": "Mirez Studio · Preview",
+    "badge": "Mirez Studio",
     "title": "Tell us about your business",
     "closeAria": "Close form",
     "serviceLegend": "What does your business need?",
+    "honeypotLabel": "Website",
     "services": {
       "paginas-web": "Business websites",
       "catalogos-administrables": "Manageable catalogs",
@@ -215,17 +208,26 @@
       "detailsRequired": "Please tell us a bit about your project before continuing.",
       "detailsMaxLength": "Project details cannot exceed 2000 characters."
     },
-    "submit": "Test submission (preview mode)",
-    "isolatedNote": "Isolated environment · No real email sent",
-    "confirmation": {
-      "title": "Simulated confirmation",
-      "greetingNamed": "Thank you, {name}.",
-      "greetingAnonymous": "Thank you.",
-      "summaryBeforeService": "Your inquiry about",
-      "summaryMiddle": "was previewed for",
-      "summaryEnd": ".",
-      "previewNotice": "Preview confirmation only (no real emails are sent from the preview environment).",
-      "backButton": "Back to preview"
+    "submitButton": "Send inquiry",
+    "submitting": "Sending…",
+    "successTitle": "Inquiry sent",
+    "successGreetingNamed": "Thank you, {name}.",
+    "successGreetingAnonymous": "Thank you.",
+    "successBody": "We received your inquiry about {service} and will reply to {email}.",
+    "backToSite": "Back to site",
+    "emailFallbackCta": "Email contacto@mirezstudio.com",
+    "serverErrors": {
+      "VALIDATION_ERROR": "Please complete all fields before sending your inquiry.",
+      "INVALID_EMAIL": "Please enter a valid email address so we can reply to you.",
+      "FIELD_TOO_LONG": "One of the fields exceeds the maximum allowed length.",
+      "INVALID_SERVICE": "Please select a valid service from the list.",
+      "PROVIDER_NOT_CONFIGURED": "The email delivery service is not configured on the server yet. Your details are still saved below.",
+      "RATE_LIMITED": "Too many inquiries were sent in a short time. Please wait a few minutes and try again.",
+      "PAYLOAD_TOO_LARGE": "Your inquiry exceeds the maximum allowed size. Please shorten your message and try again.",
+      "FORBIDDEN_ORIGIN": "We could not verify the request origin. Please reload the page and try again.",
+      "PROVIDER_ERROR": "We could not send your inquiry right now. Please try again or email us directly.",
+      "NETWORK_ERROR": "We could not connect to the mail server. Your details are still here so nothing is lost.",
+      "GENERIC": "We could not send your inquiry right now. Your details are still saved below."
     }
   }
 }

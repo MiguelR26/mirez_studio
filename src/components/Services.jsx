@@ -1,86 +1,27 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Globe,
-  ShoppingBag,
-  ArrowUpRight,
-  Check,
-  SlidersHorizontal,
-  Smartphone,
-  Handshake,
-} from 'lucide-react';
-import {
-  SERVICE_OPTIONS,
-  FOCUS_RING_SURFACE as focusRing,
-} from '../constants/site';
+import { Globe, ShoppingBag, ArrowUpRight, ArrowDown, Check } from 'lucide-react';
+import { FOCUS_RING_SURFACE as focusRing } from '../constants/site';
+import { useI18n } from '../i18n/I18nContext';
 
-const services = [
+const SERVICE_META = [
   {
     id: 'paginas-web',
-    number: '01',
     icon: Globe,
     accent:
-      'from-indigo-50 to-sky-50 text-indigo-700 border-indigo-200/80 dark:from-indigo-500/20 dark:to-cyan-500/5 dark:text-white dark:border-white/10',
-    badge: 'Presencia y contacto',
-    title: SERVICE_OPTIONS[0],
-    description:
-      'Presentá tus servicios, mostrá tu trabajo y facilitá que tus clientes te contacten.',
-    deliverables: [
-      'Diseño a medida pensado para transmitir confianza desde el primer segundo',
-      'Secciones claras para mostrar lo que hacés, tus trabajos y cómo ubicarte',
-      'Botón directo a WhatsApp, formulario de consulta y lectura cómoda en celular',
-    ],
-    calloutLabel: 'Ideal para',
-    calloutText:
-      'Negocios locales, estudios y profesionales que quieren ordenar su presencia online y convertir visitas en consultas reales.',
-    tags: ['Diseño a medida', 'Celular y PC', 'Contacto directo'],
-    ctaLabel: 'Consultar por una página web',
+      'from-indigo-50 to-sky-50 text-indigo-700 border-indigo-200/80 dark:from-indigo-500/20 dark:to-cyan-500/10 dark:text-white dark:border-white/15',
+    caseHref: null,
   },
   {
     id: 'catalogos-administrables',
-    number: '02',
     icon: ShoppingBag,
     accent:
-      'from-sky-50 to-indigo-50 text-indigo-700 border-sky-200/80 dark:from-cyan-500/20 dark:to-indigo-500/5 dark:text-white dark:border-white/10',
-    badge: 'Panel propio + WhatsApp',
-    title: SERVICE_OPTIONS[1],
-    description:
-      'Mostrá tus productos con fotos y precios, actualizá la disponibilidad desde tu panel y recibí pedidos por WhatsApp.',
-    deliverables: [
-      'Productos organizados con fotos claras, descripciones y precios actualizados',
-      'Panel simple para cargar artículos, cambiar precios y controlar disponibilidad',
-      'Pedido armado por el cliente que llega ordenado directo a tu WhatsApp',
-    ],
-    calloutLabel: 'Ejemplo real · Nubit',
-    calloutText:
-      'En Nubit, los clientes eligen sus celulares y preparan el pedido por WhatsApp. El encargado actualiza precios, fotos y disponibilidad desde su panel.',
-    tags: ['Panel administrable', 'Fotos y precios', 'Pedidos por WhatsApp'],
-    ctaLabel: 'Consultar por un catálogo',
+      'from-sky-50 to-indigo-50 text-indigo-700 border-sky-200/80 dark:from-cyan-500/20 dark:to-indigo-500/10 dark:text-white dark:border-white/15',
+    caseHref: '#portafolio',
   },
 ];
 
-const principles = [
-  {
-    icon: SlidersHorizontal,
-    title: 'Autonomía para tu negocio',
-    description:
-      'Te entrego una herramienta clara para que puedas actualizar precios, fotos o disponibilidad cuando lo necesites, sin depender de nadie.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Pensado para el celular',
-    description:
-      'La mayoría de tus clientes te va a mirar desde el teléfono: cuido que todo cargue rápido, se lea bien y sea fácil de usar.',
-  },
-  {
-    icon: Handshake,
-    title: 'Trato directo y cercano',
-    description:
-      'Trabajo mano a mano con vos desde la idea hasta la publicación, enfocándome en lo que realmente ayuda a tu negocio a recibir consultas y pedidos.',
-  },
-];
-
-function SpotlightCard({ service, index, onSelect }) {
+function ServiceSpotlightCard({ service, index, onSelect }) {
   const cardRef = useRef(null);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
@@ -102,12 +43,13 @@ function SpotlightCard({ service, index, onSelect }) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-colors duration-300 hover:border-indigo-300/80 sm:p-8 dark:border-white/[0.08] dark:bg-[#0B0C10] dark:shadow-none dark:hover:border-white/[0.16]"
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-colors duration-300 hover:border-indigo-300/80 sm:p-8 dark:border-white/[0.09] dark:bg-[#0B0C10] dark:shadow-none dark:hover:border-white/20"
     >
-      {/* Interactive Mouse Spotlight */}
+      {/* Subtle Spotlight */}
       <div
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300 motion-reduce:hidden"
         style={{
           opacity: hovered ? 1 : 0,
           background: `radial-gradient(460px circle at ${coords.x}px ${coords.y}px, rgba(99, 102, 241, 0.10), transparent 65%)`,
@@ -120,14 +62,14 @@ function SpotlightCard({ service, index, onSelect }) {
           <div
             className={`flex h-11 w-11 items-center justify-center rounded-xl border bg-gradient-to-br ${service.accent}`}
           >
-            <Icon className="h-5 w-5" />
+            <Icon className="h-5 w-5" aria-hidden="true" />
           </div>
-          <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+          <span className="font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400">
             {service.number}
           </span>
         </div>
 
-        <p className="mt-6 font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-300/90">
+        <p className="mt-6 font-mono text-[11px] font-medium uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
           {service.badge}
         </p>
 
@@ -140,36 +82,48 @@ function SpotlightCard({ service, index, onSelect }) {
         </p>
 
         {/* Deliverables */}
-        <ul className="mt-6 space-y-3 border-t border-zinc-200/80 pt-5 dark:border-white/[0.06]">
+        <ul className="mt-6 space-y-3 border-t border-zinc-200/80 pt-5 dark:border-white/[0.08]">
           {service.deliverables.map((item) => (
             <li
               key={item}
               className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
             >
-              <Check className="mt-1 h-4 w-4 shrink-0 text-indigo-600 dark:text-cyan-400" />
+              <Check
+                className="mt-1 h-4 w-4 shrink-0 text-indigo-700 dark:text-cyan-300"
+                aria-hidden="true"
+              />
               <span>{item}</span>
             </li>
           ))}
         </ul>
 
-        {/* Balanced Example / Use-Case Callout */}
-        <div className="mt-6 rounded-xl border border-indigo-200/70 bg-indigo-50/55 p-4 dark:border-white/[0.07] dark:bg-white/[0.025]">
+        {/* Callout */}
+        <div className="mt-6 rounded-xl border border-indigo-200/80 bg-indigo-50/55 p-4 dark:border-white/[0.09] dark:bg-white/[0.03]">
           <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-indigo-700 dark:text-cyan-300">
             {service.calloutLabel}
           </span>
           <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">
             {service.calloutText}
           </p>
+          {service.caseHref && service.caseAnchorLabel && (
+            <a
+              href={service.caseHref}
+              className={`mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-md text-xs font-semibold text-indigo-800 underline decoration-indigo-400/70 underline-offset-4 transition-colors hover:text-indigo-950 dark:text-cyan-300 dark:decoration-cyan-400/50 dark:hover:text-white ${focusRing}`}
+            >
+              <span>{service.caseAnchorLabel}</span>
+              <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
 
-      {/* Footer Tags + Action */}
-      <div className="relative mt-7 border-t border-zinc-200/80 pt-4 dark:border-white/[0.06]">
-        <div className="mb-5 flex flex-wrap gap-1.5">
+      {/* Footer Tags + Accessible CTA */}
+      <div className="relative mt-7 border-t border-zinc-200/80 pt-4 dark:border-white/[0.08]">
+        <div className="mb-4 flex flex-wrap gap-1.5">
           {service.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] text-zinc-600 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-zinc-400"
+              className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] text-zinc-700 dark:border-white/[0.09] dark:bg-white/[0.03] dark:text-zinc-300"
             >
               {tag}
             </span>
@@ -178,11 +132,14 @@ function SpotlightCard({ service, index, onSelect }) {
 
         <button
           type="button"
-          onClick={() => onSelect(service.title)}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md text-sm font-semibold text-indigo-700 transition-colors hover:text-indigo-900 dark:font-medium dark:text-white dark:hover:text-indigo-300 ${focusRing}`}
+          onClick={() => onSelect(service.id)}
+          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-indigo-700 transition-colors hover:text-indigo-950 dark:font-medium dark:text-white dark:hover:text-indigo-300 ${focusRing}`}
         >
-          {service.ctaLabel}
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <span>{service.ctaLabel}</span>
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
         </button>
       </div>
     </motion.article>
@@ -190,56 +147,40 @@ function SpotlightCard({ service, index, onSelect }) {
 }
 
 export default function Services({ onOpenContact }) {
+  const { t, dict } = useI18n();
+
+  const services = SERVICE_META.map((meta) => ({
+    ...meta,
+    ...dict.services.items[meta.id],
+  }));
+
   return (
-    <section id="servicios" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-6">
-        {/* Section Heading */}
+    <section
+      id="servicios"
+      className="relative scroll-mt-20 pt-8 pb-20 sm:pt-10 sm:pb-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-            Servicios
+          <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-700 dark:text-indigo-300">
+            {t('services.eyebrow')}
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white sm:text-4xl">
-            Dos soluciones claras para que tu negocio venda y se muestre mejor.
+            {t('services.title')}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Creo sitios a medida y sin vueltas: podés tener una página web para presentar tus
-            servicios o un catálogo administrable para gestionar tus productos y recibir pedidos.
+            {t('services.subtitle')}
           </p>
         </div>
 
-        {/* 2 Balanced Service Cards */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-8">
           {services.map((service, index) => (
-            <SpotlightCard
+            <ServiceSpotlightCard
               key={service.id}
               service={service}
               index={index}
               onSelect={onOpenContact}
             />
           ))}
-        </div>
-
-        {/* Enfoque / Value Proposition Strip */}
-        <div
-          id="enfoque"
-          className="mt-20 grid gap-8 border-y border-zinc-200/80 py-12 dark:border-white/[0.07] md:grid-cols-3"
-        >
-          {principles.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="flex flex-col gap-3">
-                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-200/80 bg-indigo-50 text-indigo-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-indigo-300">
-                  <Icon className="h-4 w-4" />
-                </div>
-                <h3 className="font-display text-base font-semibold text-zinc-950 dark:text-white">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {item.description}
-                </p>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>

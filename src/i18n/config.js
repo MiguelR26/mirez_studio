@@ -2,13 +2,7 @@ export const SUPPORTED_LOCALES = ['es', 'en'];
 
 export const DEFAULT_LOCALE = 'es';
 
-export const LOCALE_STORAGE_KEY = 'mirez-preview-locale';
-
-export const SERVICE_IDS = [
-  'paginas-web',
-  'catalogos-administrables',
-  'asesoria',
-];
+export const LOCALE_STORAGE_KEY = 'mirez-locale';
 
 // Prepared for Stage 3 international SEO without enabling routes yet
 export const LOCALE_SEO_CONFIG = {
@@ -23,7 +17,7 @@ export function normalizeLocale(raw) {
 }
 
 export function detectInitialLocale() {
-  // 1. Persisted user preference in localStorage takes priority in preview
+  // 1. Explicit user preference stored in localStorage takes priority
   try {
     const saved = normalizeLocale(localStorage.getItem(LOCALE_STORAGE_KEY));
     if (saved) return saved;
@@ -48,7 +42,7 @@ export function detectInitialLocale() {
     // Ignore navigator errors
   }
 
-  // 3. Optional Stage 3 readiness: fallback check for ?lang= or /en path if no storage/browser match
+  // 3. Stage 3 readiness: fallback check for ?lang= or /en path if no storage/browser match
   try {
     if (typeof window !== 'undefined' && window.location) {
       const params = new URLSearchParams(window.location.search);

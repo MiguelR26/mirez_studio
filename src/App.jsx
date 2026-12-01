@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
+import Portfolio from './components/Portfolio';
+import Process from './components/Process';
+import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 
@@ -19,7 +22,7 @@ function getInitialTheme() {
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [contactOpen, setContactOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState('');
+  const [selectedServiceId, setSelectedServiceId] = useState('');
 
   useEffect(() => {
     const isDark = theme === 'dark';
@@ -35,28 +38,33 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const handleOpenContact = (service = '') => {
-    setSelectedService(service);
+  const handleOpenContact = (serviceId = '') => {
+    setSelectedServiceId(serviceId);
     setContactOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-zinc-900 dark:bg-[#060608] dark:text-[#F4F4F6] transition-colors duration-200">
+    <div className="min-h-screen bg-[#F8F9FC] text-zinc-900 transition-colors duration-200 dark:bg-[#060608] dark:text-[#F4F4F6]">
       <Navbar
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onOpenContact={handleOpenContact}
       />
+
       <main>
         <Hero onOpenContact={handleOpenContact} />
         <Services onOpenContact={handleOpenContact} />
+        <Portfolio onOpenContact={handleOpenContact} />
+        <Process />
+        <FAQ />
       </main>
+
       <Footer onOpenContact={handleOpenContact} />
 
       <ContactModal
         isOpen={contactOpen}
         onClose={() => setContactOpen(false)}
-        initialService={selectedService}
+        initialServiceId={selectedServiceId}
       />
     </div>
   );

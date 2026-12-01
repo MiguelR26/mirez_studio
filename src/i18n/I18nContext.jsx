@@ -37,16 +37,23 @@ const I18nContext = createContext(null);
 export function I18nProvider({ children }) {
   const [locale, setLocaleState] = useState(detectInitialLocale);
 
+  // Persist user preference only on explicit manual language selection
   const setLocale = useCallback((nextLocale) => {
     const normalized = normalizeLocale(nextLocale);
     if (!normalized) return;
     setLocaleState(normalized);
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, normalized);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
   }, []);
 
   const dict = DICTIONARIES[locale] || DICTIONARIES[DEFAULT_LOCALE];
 
   useEffect(() => {
-    const seoConfig = LOCALE_SEO_CONFIG[locale] || LOCALE_SEO_CONFIG[DEFAULT_LOCALE];
+    const seoConfig =
+      LOCALE_SEO_CONFIG[locale] || LOCALE_SEO_CONFIG[DEFAULT_LOCALE];
 
     if (typeof document !== 'undefined') {
       document.documentElement.lang = seoConfig.htmlLang;
@@ -59,12 +66,6 @@ export function I18nProvider({ children }) {
       if (metaDescription && dict?.meta?.description) {
         metaDescription.setAttribute('content', dict.meta.description);
       }
-    }
-
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-    } catch {
-      // Ignore storage errors in restricted environments
     }
   }, [locale, dict]);
 

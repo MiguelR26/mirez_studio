@@ -6,6 +6,18 @@ export const SERVICE_OPTIONS = [
   'No estoy seguro / Quiero asesoría',
 ];
 
+export const SERVICE_IDS = [
+  'paginas-web',
+  'catalogos-administrables',
+  'asesoria',
+];
+
+export const SERVICE_ID_TO_CANONICAL = {
+  'paginas-web': SERVICE_OPTIONS[0],
+  'catalogos-administrables': SERVICE_OPTIONS[1],
+  asesoria: SERVICE_OPTIONS[2],
+};
+
 export const FIELD_LIMITS = {
   name: 100,
   email: 254,

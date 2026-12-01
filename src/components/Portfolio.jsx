@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import nubitLogo from '../assets/logo-nubit.png';
-import { FOCUS_RING_SURFACE as focusRing } from '../../src/constants/site';
+import { FOCUS_RING_SURFACE as focusRing } from '../constants/site';
 import { useI18n } from '../i18n/I18nContext';
 
 export const PORTFOLIO_PROJECT_DEFS = [
@@ -16,10 +16,10 @@ export const PORTFOLIO_PROJECT_DEFS = [
   },
 ];
 
-function isSafeHttpUrl(url) {
+function isSafeHttpsUrl(url) {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    return parsed.protocol === 'https:';
   } catch {
     return false;
   }
@@ -28,7 +28,7 @@ function isSafeHttpUrl(url) {
 function PortfolioProjectCard({ project, isFeaturedSingle, onOpenContact }) {
   const { t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
-  const safeUrl = isSafeHttpUrl(project.url) ? project.url : null;
+  const safeUrl = isSafeHttpsUrl(project.url) ? project.url : null;
 
   return (
     <motion.article
@@ -151,7 +151,7 @@ function PortfolioProjectCard({ project, isFeaturedSingle, onOpenContact }) {
   );
 }
 
-export default function PreviewPortfolio({ onOpenContact }) {
+export default function Portfolio({ onOpenContact }) {
   const { t, dict } = useI18n();
 
   const projects = PORTFOLIO_PROJECT_DEFS.map((def) => ({
@@ -170,7 +170,7 @@ export default function PreviewPortfolio({ onOpenContact }) {
   return (
     <section
       id="portafolio"
-      className="relative scroll-mt-28 py-20 sm:py-28"
+      className="relative scroll-mt-20 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header + Dynamic Counter */}

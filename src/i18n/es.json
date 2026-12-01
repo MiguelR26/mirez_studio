@@ -1,14 +1,7 @@
 {
   "meta": {
-    "title": "Vista previa Etapa 2 · Mirez Studio",
+    "title": "Mirez Studio — Páginas web y catálogos administrables",
     "description": "Creamos páginas web para negocios y catálogos administrables con panel propio y pedidos por WhatsApp. Diseño profesional, rápido y fácil de actualizar."
-  },
-  "previewBanner": {
-    "ariaLabel": "Aviso de entorno de vista previa aislada",
-    "badge": "Vista previa aislada",
-    "title": "Propuesta visual Etapa 2",
-    "unchangedNote": "(la página principal no fue modificada)",
-    "backToCurrent": "Volver a la versión actual"
   },
   "nav": {
     "ariaLabel": "Navegación principal",
@@ -185,14 +178,14 @@
     "copied": "Correo copiado",
     "copyAriaPrefix": "Copiar",
     "copiedAnnouncement": "Correo copiado al portapapeles.",
-    "copyright": "Mirez Studio. Páginas web y catálogos administrables.",
-    "backToCurrent": "Volver a la versión actual"
+    "copyright": "Mirez Studio. Páginas web y catálogos administrables."
   },
   "modal": {
-    "badge": "Mirez Studio · Vista previa",
+    "badge": "Mirez Studio",
     "title": "Cuéntanos sobre tu negocio",
     "closeAria": "Cerrar formulario",
     "serviceLegend": "¿Qué necesitas para tu negocio?",
+    "honeypotLabel": "Sitio web",
     "services": {
       "paginas-web": "Páginas web para negocios",
       "catalogos-administrables": "Catálogos administrables",
@@ -215,17 +208,26 @@
       "detailsRequired": "Cuéntanos brevemente sobre tu proyecto antes de continuar.",
       "detailsMaxLength": "Los detalles no pueden superar los 2000 caracteres."
     },
-    "submit": "Probar envío (modo preview)",
-    "isolatedNote": "Entorno aislado · Sin envío real",
-    "confirmation": {
-      "title": "Confirmación simulada",
-      "greetingNamed": "Gracias, {name}.",
-      "greetingAnonymous": "Gracias.",
-      "summaryBeforeService": "Se previsualizó tu consulta sobre",
-      "summaryMiddle": "con el correo",
-      "summaryEnd": ".",
-      "previewNotice": "Vista previa de confirmación (no envía correos reales desde el entorno de preview).",
-      "backButton": "Volver a la vista previa"
+    "submitButton": "Enviar consulta",
+    "submitting": "Enviando…",
+    "successTitle": "Consulta enviada",
+    "successGreetingNamed": "Gracias, {name}.",
+    "successGreetingAnonymous": "Gracias.",
+    "successBody": "Recibimos tu consulta sobre {service} y te responderemos a {email}.",
+    "backToSite": "Volver al sitio",
+    "emailFallbackCta": "Escribir a contacto@mirezstudio.com",
+    "serverErrors": {
+      "VALIDATION_ERROR": "Completa todos los campos antes de enviar tu consulta.",
+      "INVALID_EMAIL": "Ingresa un correo electrónico válido para poder responderte.",
+      "FIELD_TOO_LONG": "Alguno de los campos supera la longitud máxima permitida.",
+      "INVALID_SERVICE": "Selecciona un servicio válido del listado.",
+      "PROVIDER_NOT_CONFIGURED": "El servicio de envío aún no está configurado en el servidor. Tus datos siguen guardados abajo.",
+      "RATE_LIMITED": "Has enviado demasiadas consultas en poco tiempo. Espera unos minutos e inténtalo nuevamente.",
+      "PAYLOAD_TOO_LARGE": "La consulta supera el tamaño máximo permitido. Acorta el mensaje e inténtalo nuevamente.",
+      "FORBIDDEN_ORIGIN": "No pudimos validar el origen de la solicitud. Recarga la página e inténtalo nuevamente.",
+      "PROVIDER_ERROR": "No pudimos enviar tu consulta en este momento. Inténtalo nuevamente o escríbenos directo por correo.",
+      "NETWORK_ERROR": "No pudimos conectar con el servidor de envío. Tus datos siguen aquí para que no los pierdas.",
+      "GENERIC": "No pudimos enviar tu consulta en este momento. Tus datos siguen guardados abajo."
     }
   }
 }

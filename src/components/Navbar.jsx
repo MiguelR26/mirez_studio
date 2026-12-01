@@ -1,20 +1,22 @@
 import { useState, useEffect } from 'react';
 import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
 import { FOCUS_RING as focusRing } from '../constants/site';
+import { useI18n } from '../i18n/I18nContext';
 
 export function BrandLogo({ className = '' }) {
   return (
     <a
       href="#inicio"
-      className={`group inline-flex items-center gap-2.5 rounded-lg ${focusRing} ${className}`}
+      className={`group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-1 ${focusRing} ${className}`}
     >
-      <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white shadow-sm transition-all duration-300 group-hover:border-indigo-400/60 dark:border-white/15 dark:bg-white/[0.04] dark:shadow-[0_0_20px_rgba(99,102,241,0.18)] dark:group-hover:border-indigo-400/40 dark:group-hover:shadow-[0_0_24px_rgba(99,102,241,0.35)]">
+      <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white shadow-xs transition-all duration-300 group-hover:border-indigo-400/60 dark:border-white/15 dark:bg-white/[0.04] dark:shadow-[0_0_20px_rgba(99,102,241,0.18)] dark:group-hover:border-indigo-400/40 dark:group-hover:shadow-[0_0_24px_rgba(99,102,241,0.35)]">
         <svg
           width="16"
           height="16"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
           className="text-zinc-900 dark:text-white"
         >
           <path
@@ -24,19 +26,88 @@ export function BrandLogo({ className = '' }) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="12" cy="18.5" r="1.6" className="fill-indigo-600 dark:fill-[#67E8F9]" />
+          <circle
+            cx="12"
+            cy="18.5"
+            r="1.6"
+            className="fill-indigo-600 dark:fill-[#67E8F9]"
+          />
         </svg>
       </div>
       <span className="font-display text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-white">
-        Mirez<span className="font-normal text-zinc-500 dark:text-zinc-400"> Studio</span>
+        Mirez
+        <span className="font-normal text-zinc-600 dark:text-zinc-400">
+          {' '}
+          Studio
+        </span>
       </span>
     </a>
   );
 }
 
+function LanguageSwitcher() {
+  const { locale, setLocale, t } = useI18n();
+
+  const options = [
+    {
+      code: 'es',
+      label: 'ES',
+      ariaLabel: t('nav.language.switchToEs'),
+    },
+    {
+      code: 'en',
+      label: 'EN',
+      ariaLabel: t('nav.language.switchToEn'),
+    },
+  ];
+
+  return (
+    <div
+      role="group"
+      aria-label={t('nav.language.groupLabel')}
+      className="inline-flex h-11 shrink-0 items-center rounded-lg border border-zinc-300/90 bg-white px-1 shadow-xs dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none"
+    >
+      {options.map((opt, idx) => {
+        const isActive = locale === opt.code;
+        return (
+          <div key={opt.code} className="inline-flex items-center">
+            <button
+              type="button"
+              lang={opt.code}
+              aria-pressed={isActive}
+              aria-label={opt.ariaLabel}
+              onClick={() => setLocale(opt.code)}
+              className={`inline-flex h-11 min-w-[34px] cursor-pointer items-center justify-center font-mono text-xs ${focusRing}`}
+            >
+              <span
+                className={
+                  isActive
+                    ? 'rounded-[5px] bg-zinc-100 px-1.5 py-1 font-semibold text-zinc-950 dark:bg-white/[0.12] dark:text-white'
+                    : 'rounded-[5px] px-1.5 py-1 font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                }
+              >
+                {opt.label}
+              </span>
+            </button>
+            {idx === 0 && (
+              <span
+                aria-hidden="true"
+                className="select-none px-0.5 font-mono text-[11px] text-zinc-400 dark:text-zinc-600"
+              >
+                /
+              </span>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function ThemeToggleButton({ theme, onToggleTheme }) {
+  const { t } = useI18n();
   const isDark = theme === 'dark';
-  const label = isDark ? 'Activar modo claro' : 'Activar modo oscuro';
+  const label = isDark ? t('nav.theme.toLight') : t('nav.theme.toDark');
 
   return (
     <button
@@ -44,16 +115,28 @@ function ThemeToggleButton({ theme, onToggleTheme }) {
       onClick={onToggleTheme}
       aria-label={label}
       title={label}
-      className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-colors duration-200 hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:hover:text-white ${focusRing}`}
+      className={`inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-300/90 bg-white text-zinc-700 shadow-xs transition-colors duration-200 hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-950 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:shadow-none dark:hover:border-white/25 dark:hover:bg-white/[0.08] dark:hover:text-white ${focusRing}`}
     >
-      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {isDark ? (
+        <Sun className="h-4 w-4" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4" aria-hidden="true" />
+      )}
     </button>
   );
 }
 
 export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navLinks = [
+    { label: t('nav.links.services'), href: '#servicios' },
+    { label: t('nav.links.portfolio'), href: '#portafolio' },
+    { label: t('nav.links.process'), href: '#proceso' },
+    { label: t('nav.links.faq'), href: '#preguntas' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -61,70 +144,96 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'Inicio', href: '#inicio' },
-    { label: 'Servicios', href: '#servicios' },
-    { label: 'Enfoque', href: '#enfoque' },
-  ];
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-zinc-200/80 bg-[#F8F9FC]/85 backdrop-blur-xl dark:border-white/[0.07] dark:bg-[#060608]/80'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <BrandLogo />
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={`transition-all duration-300 ${
+          scrolled
+            ? 'border-b border-zinc-200/90 bg-[#F8F9FC]/90 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#060608]/85'
+            : 'border-b border-transparent bg-[#F8F9FC]/70 backdrop-blur-md dark:bg-[#060608]/60'
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <BrandLogo />
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`rounded-md px-1 py-0.5 text-sm text-zinc-600 transition-colors duration-200 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white ${focusRing}`}
+          <nav
+            aria-label={t('nav.ariaLabel')}
+            className="hidden items-center gap-5 md:flex lg:gap-7"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-md px-1.5 text-sm font-medium text-zinc-700 transition-colors duration-200 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white ${focusRing}`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Desktop Controls: LanguageSwitcher -> ThemeToggleButton -> CTA */}
+          <div className="hidden items-center gap-2.5 md:flex">
+            <LanguageSwitcher />
+            <ThemeToggleButton theme={theme} onToggleTheme={onToggleTheme} />
+            <button
+              type="button"
+              onClick={() => onOpenContact('')}
+              className={`group inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-900 bg-zinc-950 px-5 text-sm font-medium text-white transition-all duration-200 hover:bg-zinc-800 dark:border-white/15 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${focusRing}`}
             >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+              <span>{t('nav.cta')}</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggleButton theme={theme} onToggleTheme={onToggleTheme} />
-          <button
-            type="button"
-            onClick={() => onOpenContact('')}
-            className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-zinc-900 bg-zinc-950 px-4 py-1.5 text-sm font-medium text-white transition-all duration-200 hover:bg-zinc-800 dark:border-white/15 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${focusRing}`}
-          >
-            Consultar proyecto
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggleButton theme={theme} onToggleTheme={onToggleTheme} />
-          <button
-            type="button"
-            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-colors hover:bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:shadow-none dark:hover:bg-white/[0.08] ${focusRing}`}
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          {/* Mobile Controls: LanguageSwitcher -> ThemeToggleButton -> Menu */}
+          <div className="flex items-center gap-1.5 md:hidden">
+            <LanguageSwitcher />
+            <ThemeToggleButton theme={theme} onToggleTheme={onToggleTheme} />
+            <button
+              type="button"
+              aria-label={mobileOpen ? t('nav.menu.close') : t('nav.menu.open')}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className={`inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-300/90 bg-white text-zinc-700 shadow-xs transition-colors hover:bg-zinc-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:shadow-none dark:hover:bg-white/[0.08] ${focusRing}`}
+            >
+              {mobileOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-zinc-200 bg-white/95 px-6 py-5 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-[#0A0A0E]/95 dark:shadow-none md:hidden">
-          <div className="flex flex-col gap-4">
+        <div
+          id="mobile-menu"
+          className="border-b border-zinc-200 bg-white/98 px-6 py-5 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-[#0A0A0E]/98 dark:shadow-none md:hidden"
+        >
+          <nav
+            aria-label={t('nav.mobileAriaLabel')}
+            className="flex flex-col gap-1.5"
+          >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-md py-1 text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white ${focusRing}`}
+                className={`inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-200 dark:hover:bg-white/[0.05] dark:hover:text-white ${focusRing}`}
               >
                 {link.label}
               </a>
@@ -135,12 +244,12 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
                 setMobileOpen(false);
                 onOpenContact('');
               }}
-              className={`mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${focusRing}`}
+              className={`mt-3 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-zinc-950 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${focusRing}`}
             >
-              Consultar proyecto
-              <ArrowUpRight className="h-4 w-4" />
+              <span>{t('nav.cta')}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </button>
-          </div>
+          </nav>
         </div>
       )}
     </header>

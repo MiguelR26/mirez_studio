@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { FOCUS_RING_SURFACE as focusRing } from '../../src/constants/site';
+import { FOCUS_RING_SURFACE as focusRing } from '../constants/site';
 import { useI18n } from '../i18n/I18nContext';
 
-export default function PreviewFAQ() {
+export default function FAQ() {
   const { t, dict } = useI18n();
   const [openId, setOpenId] = useState(null);
 
@@ -14,10 +14,7 @@ export default function PreviewFAQ() {
   };
 
   return (
-    <section
-      id="preguntas"
-      className="relative scroll-mt-28 py-20 sm:py-28"
-    >
+    <section id="preguntas" className="relative scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-700 dark:text-indigo-300">
@@ -54,7 +51,9 @@ export default function PreviewFAQ() {
                     <ChevronDown
                       aria-hidden="true"
                       className={`h-4 w-4 shrink-0 text-zinc-600 transition-transform duration-200 motion-reduce:transition-none dark:text-zinc-400 ${
-                        isOpen ? 'rotate-180 text-indigo-700 dark:text-cyan-300' : ''
+                        isOpen
+                          ? 'rotate-180 text-indigo-700 dark:text-cyan-300'
+                          : ''
                       }`}
                     />
                   </button>
