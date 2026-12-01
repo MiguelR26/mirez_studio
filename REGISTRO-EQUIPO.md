@@ -2,8 +2,9 @@
 
 Registro operativo de agentes, modelos reales utilizados, evolución de métricas y evidencias de pruebas del proyecto **Mirez Studio 2.0** (repositorio local `Marca`).
 
-- **Estado actual:** **Etapa 1 (`PASS`) · Etapa 2 (`PASS`) · Etapa 3 — Rendimiento, SEO Internacional, Seguridad y Documentación (`PASS`) — CERRADAS EN LOCAL**
-- **Publicación / Despliegue:** **NO publicada** (todos los cambios permanecen en local; sin `git push` ni despliegue en Vercel hasta autorización expresa del director).
+- **Estado actual:** **Etapa 1 (`PASS`) · Etapa 2 (`PASS`) · Etapa 3 (`PASS`) · Auditoría de Despliegue Técnico No Comercial en Vercel Hobby (`PASS` técnico)**
+- **Entorno en Vercel (prueba técnica no comercial, presupuesto `$0`):** proyecto `mirez-studio` (`prj_AkIHGvYGAqM2v5YWlF8muRgZXsWg`, equipo `SS` / `ss-978f`), despliegue `dpl_3jaLsQwCgTqyRf2fKNhNbkAEQVUE` (`READY`, rama `staging`, commit `c6cf9c3`), URL `https://mirez-studio.vercel.app`.
+- **Producción comercial:** **NO publicada** (pendiente dominio `mirezstudio.com`, variables de entorno en Vercel, verificación DNS en Resend, rama `main` y corrección de breakpoint tablet en Navbar).
 - **Plugin global del equipo:** Sin modificaciones.
 - **Puntos de restauración Git locales:**
   - `00865d9` (`restore-etapa1-pre-vercel`) — previo al endurecimiento Vercel de Etapa 1.
@@ -51,15 +52,16 @@ Registro operativo de agentes, modelos reales utilizados, evolución de métrica
 | 2026-12-01 | Etapa 3 — Lighthouse final (`/` y `/en/`, móvil y escritorio) | Coordinador | Gemini 4 Neon (High) | Lighthouse `13.6.0` sobre `vite preview`: `/` Móvil **99/100/100/100**, `/en/` Móvil **98/100/100/100**, Escritorio `/` y `/en/` **100/100/100/100** | **`PASS`** |
 | 2026-12-01 | Etapa 3 — Validación en navegador real (`http://localhost:5173/` y `/en/`) | `browser` | Gemini Flash (`flash`) | `/` y `/en` → `/en/` (`308`), `0` errores consola, `0` failed requests (`/favicon.svg`, `/init.js`, `logo-nubit.webp` HTTP `200`), `canonical` + 3 `hreflang`, cambio `ES↔EN` con `0` requests y sync de URL, `8/8` combinaciones con `0` overflow, `ContactModal` diferido (`503`) con `mailto:` medido en `237.55px × 44px` | **`PASS`** |
 | 2026-12-01 | Etapa 3 — Auditoría independiente QA & Seguridad (solo lectura) | `mirez-qa-security` | Gemini 4 Neon (High) (`inherit`) | Inspección de código, `dist/`, `vercel.json`, `api/contact.js`, SEO, rendimiento, documentación y captura `final_step_28.png`: **0 Críticos, 0 Altos, 0 Medios** (3 observaciones documentales sincronizadas al cierre) | **`PASS`** |
+| 2026-12-01 | Preparación GitHub — Rama `staging` | Coordinador | Gemini 4 Neon (High) | Push seguro sin `--force` de `c6cf9c3` a `https://github.com/MiguelR26/mirez_studio` (`refs/heads/staging`); `0` secretos en historial | Completado |
+| 2026-12-01 | Auditoría del despliegue técnico en Vercel Hobby (`https://mirez-studio.vercel.app`) | Coordinador (`vercel-plugin` MCP), `browser`, `mirez-qa-security` | Gemini 4 Neon (High) / Flash | MCP solo lectura sobre `mirez-studio` (`prj_AkIHGvYGAqM2v5YWlF8muRgZXsWg`); sondas HTTP (`/`, `/en` → `308 /en/`, `/en/`, SEO assets, CSP `script-src 'self'`, HSTS, `/api/contact` `405`/`403`/`503` con bloqueo `localhost` en `VERCEL='1'`); Lighthouse 13.6.0 en vivo (**97/100/100/100** en las 4 combinaciones ES/EN móvil y escritorio, `CLS 0` en móvil); `browser` real (`0` errores consola, `0` violaciones CSP, `0` overflow `1280×800` y `390×844`, `ContactModal` diferido + `mailto:` `44px`); QA solo lectura detectó recorte del CTA del Navbar en ancho tablet intermedio (`768px–920px`) | **`PASS`** *(técnico no comercial)* |
 
 ---
 
-## 3. Pendientes externos de publicación (requieren intervención del director)
+## 3. Pendientes externos y pre-producción comercial (requieren autorización del director)
 
-Todos los pendientes técnicos locales de Etapa 1, Etapa 2 y Etapa 3 fueron resueltos. Para salir a producción en Vercel, seguir [CHECKLIST-PUBLICACION.md](CHECKLIST-PUBLICACION.md):
-
-1. **Configurar variables de entorno en Vercel** (solo servidor, sin prefijo `VITE_`): `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL=contacto@mirezstudio.com`, `ALLOWED_ORIGINS=https://mirezstudio.com,https://www.mirezstudio.com`, y opcionalmente `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` para rate-limiting distribuido.
-2. **Verificar el dominio `mirezstudio.com` en Resend** (registros DNS SPF, DKIM y DMARC) y confirmar que el buzón `contacto@mirezstudio.com` está activo.
-3. **Verificación obligatoria en Vercel Preview antes de producción:** comprobar `0` errores de CSP con `vercel.json` activo, redirección `308` de `/en` → `/en/`, tarjetas Open Graph (`og-image-es.png` y `og-image-en.png`) y confirmar la **llegada efectiva** de un correo de prueba a la bandeja de `contacto@mirezstudio.com`.
-4. **Post-publicación:** enviar `https://mirezstudio.com/sitemap.xml` en Google Search Console y verificar `robots.txt` e indexación de `/` y `/en/`.
-5. **Mejora opcional menor (baja):** unificar los textos crudos de error JSON de `api/contact.js` a español neutro (no visibles en la web porque el frontend los traduce desde `es.json`/`en.json` por código).
+1. **Hallazgo visual tablet (`768px–920px`, Medio):** en la captura real `final_step_31.png` sobre Vercel, QA detectó que el CTA del Navbar (`src/components/Navbar.jsx`) se recorta a la derecha en anchos tablet intermedios porque el menú de escritorio se activa en `md:flex` (`768px`). Recomendación: cambiar a `lg:flex`/`lg:hidden` (`1024px`) antes de publicar comercialmente.
+2. **Vínculo local CLI opcional (`.vercel/project.json`):** el proyecto ya se consulta vía el plugin oficial MCP de Vercel, pero si se desea el vínculo local de CLI en disco se requiere autorización para ejecutar `npx.cmd vercel link --project mirez-studio` y añadir `.vercel` a `.gitignore`.
+3. **Configurar variables de entorno en Vercel** (actualmente `0` configuradas, solo servidor, sin prefijo `VITE_`): `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL=contacto@mirezstudio.com`, `ALLOWED_ORIGINS=https://mirezstudio.com,https://www.mirezstudio.com`, y opcionalmente `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` para rate-limiting distribuido.
+4. **Dominio propio y Resend:** conectar `mirezstudio.com` (+ `www`) en Vercel, verificar DNS (`SPF`, `DKIM`, `DMARC`) en Resend, confirmar buzón activo y validar `200 OK` en `/og-image-es.png` y `/og-image-en.png` bajo el dominio final.
+5. **Rama de producción y Deployment Protection:** promover `staging` → `main` y configurar `main` como *Production Branch* en Vercel (dejando `staging` como preview protegido). Mientras `mirez-studio.vercel.app` siga como prueba técnica sin dominio propio, considerar cambiar *Vercel Authentication* de `all_except_custom_domains` a `all` (gratis en Hobby) si se desea privacidad total y evitar indexación del subdominio `*.vercel.app`.
+6. **Verificación final end-to-end y post-publicación:** confirmar la **llegada efectiva** de un correo real a `contacto@mirezstudio.com`, registrar `https://mirezstudio.com/sitemap.xml` en Google Search Console y, opcionalmente, restringir `http://` de mismo host en `api/contact.js` cuando `VERCEL === '1'` y unificar a español neutro los mensajes JSON crudos de respaldo del backend.
