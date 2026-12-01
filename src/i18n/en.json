@@ -215,7 +215,7 @@
     "successGreetingAnonymous": "Thank you.",
     "successBody": "We received your inquiry about {service} and will reply to {email}.",
     "backToSite": "Back to site",
-    "emailFallbackCta": "Email contacto@mirezstudio.com",
+    "emailFallbackCta": "Email contacto.mirezstudio@gmail.com",
     "serverErrors": {
       "VALIDATION_ERROR": "Please complete all fields before sending your inquiry.",
       "INVALID_EMAIL": "Please enter a valid email address so we can reply to you.",

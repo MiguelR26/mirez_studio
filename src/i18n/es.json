@@ -215,7 +215,7 @@
     "successGreetingAnonymous": "Gracias.",
     "successBody": "Recibimos tu consulta sobre {service} y te responderemos a {email}.",
     "backToSite": "Volver al sitio",
-    "emailFallbackCta": "Escribir a contacto@mirezstudio.com",
+    "emailFallbackCta": "Escribir a contacto.mirezstudio@gmail.com",
     "serverErrors": {
       "VALIDATION_ERROR": "Completa todos los campos antes de enviar tu consulta.",
       "INVALID_EMAIL": "Ingresa un correo electrónico válido para poder responderte.",

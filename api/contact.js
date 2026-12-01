@@ -5,7 +5,7 @@ import {
 } from '../src/constants/site.js';
 
 const DEFAULT_TO_EMAIL = CONTACT_EMAIL;
-const DEFAULT_FROM_EMAIL = `Mirez Studio <${CONTACT_EMAIL}>`;
+const DEFAULT_FROM_EMAIL = 'Mirez Studio <onboarding@resend.dev>';
 const DEFAULT_ALLOWED_ORIGINS =
   'https://mirezstudio.com,https://www.mirezstudio.com';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

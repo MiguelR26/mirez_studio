@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = 'contacto@mirezstudio.com';
+export const CONTACT_EMAIL = 'contacto.mirezstudio@gmail.com';
 
 export const SERVICE_OPTIONS = [
   'Páginas web para negocios',
