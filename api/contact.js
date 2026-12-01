@@ -13,7 +13,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 export const RATE_LIMIT_MAX = 5;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+export const MIN_FORM_FILL_MS = 1500;
+const FUTURE_TIMESTAMP_TOLERANCE_MS = 60_000;
 const RESEND_TIMEOUT_MS = 8000;
+const UPSTASH_TIMEOUT_MS = 2500;
 
 const rateLimitStore = new Map();
 
@@ -80,21 +83,36 @@ function getAllowedOriginsSet(env = process.env) {
   return origins;
 }
 
-function isOriginAllowed(req, env = process.env) {
-  const originHeader = req.headers?.origin;
-  const refererHeader = req.headers?.referer;
+function extractRawHeaderValue(value) {
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    return trimmed || null;
+  }
+  if (Array.isArray(value) && value.length > 0) {
+    const trimmed = String(value[0]).trim();
+    return trimmed || null;
+  }
+  return null;
+}
 
-  const candidateRaw =
-    originHeader !== undefined ? originHeader : refererHeader;
+function extractFirstHeaderValue(value) {
+  const raw = extractRawHeaderValue(value);
+  if (!raw) return null;
+  const first = raw.split(',')[0].trim();
+  return first || null;
+}
 
-  // Allow requests without Origin/Referer headers (e.g. direct server tests)
-  if (candidateRaw === undefined) {
-    return true;
+export function isOriginAllowed(req, env = process.env) {
+  const originValue = extractRawHeaderValue(req.headers?.origin);
+  const refererValue = extractRawHeaderValue(req.headers?.referer);
+  const candidateRaw = originValue || refererValue;
+
+  // Reject POST requests missing both Origin and Referer (blocks curl/script abuse)
+  if (!candidateRaw) {
+    return false;
   }
 
-  const candidateOrigin = extractOrigin(
-    Array.isArray(candidateRaw) ? candidateRaw[0] : candidateRaw
-  );
+  const candidateOrigin = extractOrigin(candidateRaw);
   if (!candidateOrigin) {
     return false;
   }
@@ -103,9 +121,13 @@ function isOriginAllowed(req, env = process.env) {
     return true;
   }
 
-  const hostHeader = req.headers?.host;
-  if (typeof hostHeader === 'string' && hostHeader.trim()) {
-    const normalizedHost = hostHeader.trim().toLowerCase();
+  const hostCandidates = [
+    extractFirstHeaderValue(req.headers?.['x-forwarded-host']),
+    extractFirstHeaderValue(req.headers?.host),
+  ];
+  for (const host of hostCandidates) {
+    if (!host) continue;
+    const normalizedHost = host.toLowerCase();
     if (
       candidateOrigin === `http://${normalizedHost}` ||
       candidateOrigin === `https://${normalizedHost}`
@@ -118,18 +140,24 @@ function isOriginAllowed(req, env = process.env) {
   return allowedSet.has(candidateOrigin);
 }
 
-function getClientIp(req) {
-  const forwarded = req.headers?.['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.trim()) {
-    return forwarded.split(',')[0].trim();
+export function getClientIp(req) {
+  const candidates = [
+    req.headers?.['x-vercel-forwarded-for'],
+    req.headers?.['x-real-ip'],
+    req.headers?.['x-forwarded-for'],
+  ];
+
+  for (const header of candidates) {
+    const ip = extractFirstHeaderValue(header);
+    if (ip) {
+      return ip;
+    }
   }
-  if (Array.isArray(forwarded) && forwarded.length > 0) {
-    return String(forwarded[0]).split(',')[0].trim();
-  }
+
   return req.socket?.remoteAddress || 'unknown';
 }
 
-function checkRateLimit(ip, now = Date.now()) {
+export function checkMemoryRateLimit(ip, now = Date.now()) {
   // Clean up expired entries across the store to prevent memory growth
   for (const [key, timestamps] of rateLimitStore.entries()) {
     const fresh = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
@@ -153,6 +181,89 @@ function checkRateLimit(ip, now = Date.now()) {
   existing.push(now);
   rateLimitStore.set(ip, existing);
   return { allowed: true, retryAfter: 0 };
+}
+
+export async function checkDistributedRateLimit(ip, env = process.env) {
+  const restUrl = env?.UPSTASH_REDIS_REST_URL?.trim();
+  const restToken = env?.UPSTASH_REDIS_REST_TOKEN?.trim();
+
+  if (!restUrl || !restToken) {
+    return null;
+  }
+
+  let baseUrl;
+  try {
+    const parsed = new URL(restUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return null;
+    }
+    baseUrl = restUrl.replace(/\/+$/, '');
+  } catch {
+    return null;
+  }
+
+  const key = `mirez:contact:rl:${ip}`;
+  const windowSeconds = Math.ceil(RATE_LIMIT_WINDOW_MS / 1000);
+
+  try {
+    const response = await fetch(`${baseUrl}/pipeline`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${restToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify([
+        ['INCR', key],
+        ['EXPIRE', key, String(windowSeconds), 'NX'],
+        ['TTL', key],
+      ]),
+      signal: AbortSignal.timeout(UPSTASH_TIMEOUT_MS),
+    });
+
+    if (!response.ok) {
+      console.error('[api/contact] Distributed rate limit HTTP error', {
+        status: response.status,
+        code: 'UPSTASH_HTTP_ERROR',
+      });
+      return null;
+    }
+
+    const results = await response.json().catch(() => null);
+    if (!Array.isArray(results) || results.length === 0 || results[0]?.error) {
+      console.error('[api/contact] Distributed rate limit invalid response', {
+        status: response.status,
+        code: 'UPSTASH_INVALID_RESPONSE',
+      });
+      return null;
+    }
+
+    const count = Number(results[0]?.result);
+    if (!Number.isFinite(count)) {
+      return null;
+    }
+
+    if (count > RATE_LIMIT_MAX) {
+      const ttl = Number(results[2]?.result);
+      const retryAfter =
+        Number.isFinite(ttl) && ttl > 0 ? Math.ceil(ttl) : windowSeconds;
+      return { allowed: false, retryAfter };
+    }
+
+    return { allowed: true, retryAfter: 0 };
+  } catch (err) {
+    console.error('[api/contact] Distributed rate limit failed, using memory fallback', {
+      code: err?.name || err?.code || 'NETWORK_ERROR',
+    });
+    return null;
+  }
+}
+
+async function checkRateLimit(ip, env = process.env) {
+  const distributed = await checkDistributedRateLimit(ip, env);
+  if (distributed !== null) {
+    return distributed;
+  }
+  return checkMemoryRateLimit(ip);
 }
 
 export function resetRateLimitStore() {
@@ -319,8 +430,22 @@ function isHoneypotTriggered(payload) {
   return typeof payload?.website === 'string' && payload.website.trim().length > 0;
 }
 
+function isSubmittedTooFast(payload, now = Date.now()) {
+  if (
+    typeof payload?.startedAt !== 'number' ||
+    !Number.isFinite(payload.startedAt)
+  ) {
+    return false;
+  }
+  const elapsed = now - payload.startedAt;
+  return (
+    (elapsed >= 0 && elapsed < MIN_FORM_FILL_MS) ||
+    payload.startedAt > now + FUTURE_TIMESTAMP_TOLERANCE_MS
+  );
+}
+
 export async function processContactRequest(payload, env = process.env) {
-  if (isHoneypotTriggered(payload)) {
+  if (isHoneypotTriggered(payload) || isSubmittedTooFast(payload)) {
     return {
       status: 200,
       body: {
@@ -560,13 +685,13 @@ export async function handleContactRequest(req, res, customEnv = process.env) {
     return;
   }
 
-  if (isHoneypotTriggered(payload)) {
+  if (isHoneypotTriggered(payload) || isSubmittedTooFast(payload)) {
     sendJson(res, 200, { ok: true, id: null });
     return;
   }
 
   const clientIp = getClientIp(req);
-  const rate = checkRateLimit(clientIp);
+  const rate = await checkRateLimit(clientIp, customEnv);
   if (!rate.allowed) {
     sendJson(
       res,

@@ -51,6 +51,7 @@ export default function ContactModal({ isOpen, onClose, initialService }) {
 
   // Track active modal session and requests so late responses never mutate a newly opened modal
   const wasOpenRef = useRef(false);
+  const openedAtRef = useRef(0);
   const sessionRef = useRef(0);
   const requestIdRef = useRef(0);
   const abortControllerRef = useRef(null);
@@ -85,6 +86,7 @@ export default function ContactModal({ isOpen, onClose, initialService }) {
     wasOpenRef.current = isOpen;
 
     if (justOpened) {
+      openedAtRef.current = Date.now();
       previousFocusRef.current =
         document.activeElement instanceof HTMLElement
           ? document.activeElement
@@ -221,6 +223,7 @@ export default function ContactModal({ isOpen, onClose, initialService }) {
           service: selectedService,
           details: details.trim(),
           website,
+          startedAt: openedAtRef.current,
         }),
         signal: controller.signal,
       });
