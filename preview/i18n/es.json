@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "title": "Vista previa Etapa 2 · Mirez Studio",
+    "description": "Creamos páginas web para negocios y catálogos administrables con panel propio y pedidos por WhatsApp. Diseño profesional, rápido y fácil de actualizar."
+  },
+  "previewBanner": {
+    "ariaLabel": "Aviso de entorno de vista previa aislada",
+    "badge": "Vista previa aislada",
+    "title": "Propuesta visual Etapa 2",
+    "unchangedNote": "(la página principal no fue modificada)",
+    "backToCurrent": "Volver a la versión actual"
+  },
+  "nav": {
+    "ariaLabel": "Navegación principal",
+    "mobileAriaLabel": "Menú móvil",
+    "links": {
+      "services": "Servicios",
+      "portfolio": "Portafolio",
+      "process": "Cómo trabajamos",
+      "faq": "Preguntas"
+    },
+    "cta": "Consultar proyecto",
+    "theme": {
+      "toLight": "Activar modo claro",
+      "toDark": "Activar modo oscuro"
+    },
+    "menu": {
+      "open": "Abrir menú",
+      "close": "Cerrar menú"
+    },
+    "language": {
+      "groupLabel": "Selector de idioma",
+      "switchToEs": "Cambiar idioma a español",
+      "switchToEn": "Switch language to English"
+    }
+  },
+  "hero": {
+    "h1Silver": "Creación de páginas web y catálogos ",
+    "h1Accent": "que tu negocio puede administrar",
+    "subtitle": "Creamos sitios claros y rápidos para presentar tus servicios, o catálogos con panel propio para actualizar precios, fotos y recibir pedidos por WhatsApp.",
+    "primaryCta": "Cuéntanos sobre tu negocio",
+    "secondaryCta": "Ver servicios",
+    "tagline": "Páginas web / Catálogos administrables",
+    "portfolioLink": "Proyecto en portafolio · Nubit"
+  },
+  "services": {
+    "eyebrow": "Servicios",
+    "title": "Dos soluciones claras para que tu negocio venda y se muestre mejor.",
+    "subtitle": "Creamos sitios a medida y sin vueltas: puedes tener una página web para presentar tus servicios o un catálogo administrable para gestionar tus productos y recibir pedidos.",
+    "items": {
+      "paginas-web": {
+        "number": "01",
+        "badge": "Presencia y contacto",
+        "title": "Páginas web para negocios",
+        "description": "Presenta tus servicios, muestra tu trabajo y facilita que tus clientes te contacten.",
+        "deliverables": [
+          "Diseño a medida pensado para transmitir confianza desde el primer segundo",
+          "Secciones claras para mostrar lo que haces, tus trabajos y cómo ubicarte",
+          "Botón directo a WhatsApp, formulario de consulta y lectura cómoda en celular"
+        ],
+        "calloutLabel": "Ideal para",
+        "calloutText": "Negocios locales, estudios y profesionales que quieren ordenar su presencia online y convertir visitas en consultas reales.",
+        "tags": ["Diseño a medida", "Celular y PC", "Contacto directo"],
+        "ctaLabel": "Consultar por una página web"
+      },
+      "catalogos-administrables": {
+        "number": "02",
+        "badge": "Panel propio + WhatsApp",
+        "title": "Catálogos administrables",
+        "description": "Muestra tus productos con fotos y precios, actualiza la disponibilidad desde tu panel y recibe pedidos por WhatsApp.",
+        "deliverables": [
+          "Productos organizados con fotos claras, descripciones y precios actualizados",
+          "Panel simple para cargar artículos, cambiar precios y controlar disponibilidad",
+          "Pedido armado por el cliente que llega ordenado directo a tu WhatsApp"
+        ],
+        "calloutLabel": "Caso real en funcionamiento",
+        "calloutText": "Ya implementado en Nubit para venta de celulares con pedidos directos por WhatsApp y panel de gestión propio.",
+        "caseAnchorLabel": "Ver Nubit en el portafolio",
+        "tags": ["Panel administrable", "Fotos y precios", "Pedidos por WhatsApp"],
+        "ctaLabel": "Consultar por un catálogo"
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Portafolio",
+    "title": "Proyectos reales en funcionamiento.",
+    "subtitle": "Trabajos publicados y en uso diario, diseñados a medida para que cada negocio muestre lo que ofrece y reciba consultas o pedidos sin fricción.",
+    "countSingular": "proyecto publicado",
+    "countPlural": "proyectos publicados",
+    "servicesHeading": "Servicios realizados",
+    "visitProject": "Visitar proyecto",
+    "opensInNewTab": "(se abre en una nueva pestaña)",
+    "similarProjectCta": "Consultar por un proyecto similar",
+    "projects": {
+      "nubit": {
+        "category": "Catálogo administrable · Venta de celulares",
+        "name": "Nubit",
+        "description": "Catálogo online diseñado para recorrer equipos cómodamente desde el celular y armar pedidos directos por WhatsApp, conectado a un panel propio para actualizar precios, fotos y disponibilidad.",
+        "services": [
+          "Catálogo administrable",
+          "Panel de gestión",
+          "Pedidos por WhatsApp"
+        ],
+        "logoAlt": "Logo de Nubit"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Cómo trabajamos",
+    "title": "Un proceso simple, claro y acompañado de principio a fin.",
+    "subtitle": "Sin vueltas técnicas innecesarias: avanzamos paso a paso para que sepas qué estamos construyendo y cómo lo vas a usar todos los días.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Conversamos sobre tu negocio",
+        "description": "Nos cuentas qué ofreces y cómo trabajas hoy. Definimos juntos si te conviene una página web para presentar tus servicios o un catálogo administrable."
+      },
+      {
+        "number": "02",
+        "title": "Diseño y armado a medida",
+        "description": "Pensado primero para el celular y la lectura cómoda, compartiéndote avances reales para ajustar cada detalle juntos antes de publicar."
+      },
+      {
+        "number": "03",
+        "title": "Publicación y autonomía",
+        "description": "Dejamos tu sitio online listo para compartir y te mostramos cómo actualizar tu panel o contenidos por tu cuenta, sin depender de terceros."
+      }
+    ],
+    "pillars": [
+      {
+        "id": "autonomia",
+        "title": "Autonomía real",
+        "description": "Te entregamos una herramienta clara para actualizar precios, fotos o disponibilidad cuando lo necesites, sin depender de terceros."
+      },
+      {
+        "id": "celular",
+        "title": "Pensado para el celular",
+        "description": "La mayoría de tus clientes te va a visitar desde el teléfono: cuidamos que cargue rápido, se lea bien y sea fácil de usar."
+      },
+      {
+        "id": "trato",
+        "title": "Trato directo",
+        "description": "Trabajamos mano a mano contigo desde la idea inicial hasta la publicación, enfocándonos en lo que realmente ayuda a tu negocio."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Respuestas claras a las dudas más comunes.",
+    "subtitle": "Si todavía estás evaluando si te conviene una página web o un catálogo administrable, aquí tienes lo más importante antes de escribirnos.",
+    "items": [
+      {
+        "id": "faq-administrar",
+        "question": "¿Puedo actualizar precios, fotos o disponibilidad yo mismo?",
+        "answer": "Sí. En los catálogos administrables te entregamos un panel simple pensado para usar desde el celular o la computadora, así cambias precios, subes fotos o pausas productos al instante sin depender de terceros."
+      },
+      {
+        "id": "faq-pedidos",
+        "question": "¿Cómo recibo los pedidos desde el catálogo?",
+        "answer": "Tus clientes navegan los productos, eligen lo que buscan y el catálogo arma un mensaje ordenado que llega directo a tu WhatsApp, listo para que sigas la atención y cierres la venta como siempre."
+      },
+      {
+        "id": "faq-inicio",
+        "question": "¿Qué necesito tener listo antes de empezar?",
+        "answer": "Con tener claro qué servicios ofreces o qué productos vendes ya podemos arrancar. Si cuentas con logo, fotos o lista de precios ayuda mucho, y si todavía te falta ordenar algo lo definimos juntos en la charla inicial."
+      },
+      {
+        "id": "faq-tiempos",
+        "question": "¿Cuánto tarda en estar lista mi página o catálogo?",
+        "answer": "El plazo depende del alcance de cada proyecto —no es igual una página de presentación que un catálogo con panel propio y varias secciones—. Antes de empezar acordamos las etapas y un tiempo estimado realista según lo que necesites."
+      },
+      {
+        "id": "faq-dominio",
+        "question": "¿El dominio y el alojamiento están incluidos o se pagan aparte?",
+        "answer": "Antes de comenzar te detallamos cada costo por separado y sin sorpresas: vemos juntos el dominio (el nombre de tu web) y el alojamiento más conveniente para tu negocio, dejando siempre todo a tu nombre."
+      }
+    ]
+  },
+  "footer": {
+    "eyebrow": "Hablemos",
+    "title": "¿Quieres una página web o un catálogo para tu negocio?",
+    "subtitle": "Escríbenos y vemos juntos qué solución se adapta mejor a lo que ofreces y a cómo trabajas hoy.",
+    "primaryCta": "Cuéntanos sobre tu negocio",
+    "copy": "Copiar",
+    "copied": "Correo copiado",
+    "copyAriaPrefix": "Copiar",
+    "copiedAnnouncement": "Correo copiado al portapapeles.",
+    "copyright": "Mirez Studio. Páginas web y catálogos administrables.",
+    "backToCurrent": "Volver a la versión actual"
+  },
+  "modal": {
+    "badge": "Mirez Studio · Vista previa",
+    "title": "Cuéntanos sobre tu negocio",
+    "closeAria": "Cerrar formulario",
+    "serviceLegend": "¿Qué necesitas para tu negocio?",
+    "services": {
+      "paginas-web": "Páginas web para negocios",
+      "catalogos-administrables": "Catálogos administrables",
+      "asesoria": "No estoy seguro / Quiero asesoría"
+    },
+    "fields": {
+      "nameLabel": "Nombre",
+      "namePlaceholder": "Tu nombre",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@correo.com",
+      "detailsLabel": "Detalles del proyecto",
+      "detailsPlaceholder": "Cuéntanos brevemente a qué se dedica tu negocio y qué te gustaría mostrar o vender..."
+    },
+    "validation": {
+      "nameRequired": "Por favor, ingresa tu nombre.",
+      "nameMaxLength": "El nombre no puede superar los 100 caracteres.",
+      "emailRequired": "Por favor, ingresa tu correo electrónico.",
+      "emailInvalid": "Ingresa un correo electrónico válido (por ejemplo, nombre@dominio.com).",
+      "emailMaxLength": "El correo electrónico es demasiado largo.",
+      "detailsRequired": "Cuéntanos brevemente sobre tu proyecto antes de continuar.",
+      "detailsMaxLength": "Los detalles no pueden superar los 2000 caracteres."
+    },
+    "submit": "Probar envío (modo preview)",
+    "isolatedNote": "Entorno aislado · Sin envío real",
+    "confirmation": {
+      "title": "Confirmación simulada",
+      "greetingNamed": "Gracias, {name}.",
+      "greetingAnonymous": "Gracias.",
+      "summaryBeforeService": "Se previsualizó tu consulta sobre",
+      "summaryMiddle": "con el correo",
+      "summaryEnd": ".",
+      "previewNotice": "Vista previa de confirmación (no envía correos reales desde el entorno de preview).",
+      "backButton": "Volver a la vista previa"
+    }
+  }
+}

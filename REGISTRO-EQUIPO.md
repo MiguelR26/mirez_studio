@@ -2,10 +2,10 @@
 
 Registro operativo de agentes, modelos reales utilizados y evidencias de pruebas del proyecto **Mirez Studio 2.0** (repositorio local `Marca`).
 
-- **Estado actual:** **Etapa 1 (Estabilidad, Seguridad y Móvil Crítico) — CERRADA (`PASS`)**
+- **Estado actual:** **Etapa 1 — APROBADA EN LOCAL (`PASS`)** · **Etapa 2 — En fase de Propuesta Visual Aislada (Pausa 2)**
 - **Publicación:** **NO publicada** (todos los cambios permanecen en local para revisión del director).
-- **Etapas 2 y 3:** **En pausa** (pendientes de autorización explícita del director).
-- **Punto de restauración Git:** commit `00865d9` (etiqueta `restore-etapa1-pre-vercel`).
+- **Implementación de Etapas 2 y 3:** **En pausa** hasta recibir aprobación visual expresa del director.
+- **Punto de restauración Git:** commit `00865d9` (etiqueta `restore-etapa1-pre-vercel`) · cierre Etapa 1: commit `6d6cb1b` (etiqueta `etapa1-completada`).
 
 ---
 
@@ -52,7 +52,37 @@ Medición real ejecutada sobre el build de producción (`vite build` + `vite pre
 
 ---
 
-## 4. Observaciones menores anotadas (no bloqueantes de Etapa 1)
+## 4. Pendientes técnicos de Etapa 1 (resolver antes de la publicación definitiva)
 
-1. **Verificación en vivo de `vercel.json`:** el hash SHA-256 del script inline de tema en `index.html` ya se confirmó idéntico sobre LF (`\n`), pero las cabeceras de `vercel.json` deberán comprobarse en el primer deploy Preview de Vercel.
-2. **Mejoras bajas opcionales registradas por QA para el próximo ciclo:** restringir `isLocalDevOrigin` solo fuera de `VERCEL === '1'`, verificar `results.some((r) => r?.error)` en la respuesta del pipeline de Upstash, ajustar `RESEND_TIMEOUT_MS` a `6500–7000ms` para mayor margen dentro de los 10s del plan Hobby de Vercel, e invertir precedencia `{ ...serverEnv, ...process.env }` en `vite.config.js`.
+Registrados por indicación del director a partir de la auditoría independiente de `mirez-qa-security` (no bloqueantes del cierre local de Etapa 1, pero obligatorios antes de publicar en producción):
+
+1. **[Pre-publicación · Medio] Verificación en vivo de cabeceras HTTP y CSP en Vercel Preview:** confirmar en el primer despliegue Preview de Vercel que `vercel.json` aplica todas las cabeceras (`CSP`, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) y que el script inline de tema (hash SHA-256 ya verificado sobre LF `\n`: `Et9Gvv/Sj99D4n4FX4fvuClIuRmnMoZA+v2t9mARjSQ=`) se ejecuta con `0` errores de CSP en consola.
+2. **[Pre-publicación · Bajo] Restringir `isLocalDevOrigin` en `api/contact.js`:** limitar el permiso de `http://localhost:*` / `127.0.0.1:*` únicamente cuando `env?.VERCEL !== '1'` (o cuando el `host` también sea local), evitando aceptar orígenes `localhost` en producción.
+3. **[Pre-publicación · Bajo] Validación completa de errores de pipeline Upstash y margen de timeout:** validar `results.length < 3 || results.some((r) => r?.error)` en `checkDistributedRateLimit` y ajustar `RESEND_TIMEOUT_MS` a `6500–7000 ms` para garantizar holgura segura dentro del límite de `10 s` del plan Hobby de Vercel.
+4. **[Pre-publicación · Bajo] Precedencia de `env` y `try/catch` en middleware de `vite.config.js`:** usar `{ ...serverEnv, ...process.env }` para priorizar variables del entorno real del proceso y envolver `await handleContactRequest(...)` en `try/catch` delegando a `next(err)`.
+
+---
+
+## 5. Registro de Fase de Propuesta Visual Aislada (Etapa 2)
+
+- **Recuperación de trabajo previo:** se reutilizó directamente la especificación de `mirez-uiux` ([diseno_etapa2_mirez_studio.md](file:///C:/Users/Miguel%20Rios/.gemini/antigravity/brain/b32c0e5d-4910-4ce0-9a4f-4d86894ae544/diseno_etapa2_mirez_studio.md)) sin repetir el análisis visual.
+- **Entorno aislado:** `/preview/etapa-2.html` (`preview/preview.css` con `@source` de Tailwind v4 para mantener `src/index.css` y la página principal `/` 100% intactos; excluido de `dist/` en `npm run build`).
+- **Iteración 1 (preview inicial):** `mirez-fullstack` (Gemini 4 Neon High) construyó el preview aislado; `browser` (Gemini Flash) validó escritorio (`1280×800`) y móvil (`390×844`) en ambos temas.
+- **Iteración 2 (revisión artística editorial + Portafolio Nubit oficial):**
+  - Verificación HTTP con timeout acotado (`25s`): `https://nubit-tienda.onrender.com/` respondió `HTTP 200 OK` y se descargó su logo original oficial (`assets/logo-nubit.png`, `320×320` RGBA) en `preview/assets/logo-nubit.png` sin alterar su identidad.
+  - **`mirez-uiux`** (Gemini 4 Neon High) definió la dirección artística editorial: Hero minimalista alineado a la izquierda (eliminando el esquema interactivo sin sustituirlo por dashboards) y sección reutilizable `PreviewPortfolio` (`PORTFOLIO_PROJECTS`) con vitrina circular para el logo original de Nubit y enlace externo `Visitar proyecto`.
+  - **`mirez-fullstack`** (Gemini 4 Neon High) aplicó los ajustes exclusivamente en `preview/` (`PreviewHero.jsx`, `PreviewPortfolio.jsx`, `Stage2Preview.jsx`, `PreviewNavbar.jsx`, `PreviewServices.jsx`), dejando intacta la página principal y el build de producción (`npm.cmd run build` en verde, `dist/` sin `preview/`).
+  - **`browser`** (Gemini Flash) validó `http://localhost:5173/preview/etapa-2.html` en `1280×800` y `390×844` (modo oscuro y claro): `0` errores de consola, `0` peticiones fallidas, `0` overflow horizontal, `tablistCount = 0`, `iframeCount = 0`, `logo-nubit.png` HTTP `200` nítido en ambos temas, enlace `Visitar proyecto` con `target="_blank" rel="noopener noreferrer"` sin URL visible (`hasDomainText = false`) y modal aislado funcional con `Escape`.
+- **Iteración 3 (ajustes finales — simplificación del Hero y espaciado Hero → Servicios):**
+  - **`mirez-uiux`** (Gemini 4 Neon High) definió las clases exactas de ritmo vertical para eliminar el exceso de espacio entre Hero y Servicios sin tocar el Portafolio de Nubit ni otras secciones.
+  - **`mirez-fullstack`** (Gemini 4 Neon High) eliminó sin reemplazos la píldora superior (*«Disponible para nuevos proyectos · Mirez Studio»*) y la micro-garantía (*«Sin compromiso · Trato directo conmigo»*) en `preview/components/PreviewHero.jsx` y ajustó el `pt` de `preview/components/PreviewServices.jsx` (`npm.cmd run build` en verde `4.45s`, `dist/` sin `preview/`, página principal intacta).
+  - **`browser`** (Gemini Flash) confirmó en `1280×800` y `390×844` (modo oscuro y claro): ausencia total de los textos eliminados en `#inicio` (con `Mirez Studio` intacto en Navbar y Footer), espacio Header → `<h1>` de `70.41px` (escritorio) y `33.91px` (móvil), espacio Hero → Servicios reducido a `77.60px` (escritorio) y `61.60px` (móvil), `#portafolio` intacto, `0` errores de consola, `0` peticiones fallidas y `0` overflow horizontal.
+- **Iteración 4 (ajuste de comunicación de marca — español neutro y 1.ª persona del plural):**
+  - Coordinador (Gemini 4 Neon High, edición puntual de copy): actualizados los textos comerciales en `preview/components/` (`PreviewHero.jsx`, `PreviewServices.jsx`, `PreviewProcess.jsx`, `PreviewFAQ.jsx`, `PreviewFooter.jsx`, `PreviewContactModal.jsx`) a español neutro y primera persona del plural (*«Creamos sitios claros y rápidos…»*, *«Cuéntanos sobre tu negocio»*), sin modificar diseño, espaciados, animaciones ni `PreviewPortfolio.jsx` (Nubit).
+- **Iteración 5 (soporte bilingüe completo `ES` / `EN` en preview aislado):**
+  - **`mirez-uiux`** (Gemini 4 Neon High) diseñó el selector minimalista `ES / EN` sin banderas junto al cambio de tema (`role="group"`, `aria-pressed`, `44px` táctiles y holgura de `34px` en `390px`).
+  - **`mirez-fullstack`** (Gemini 4 Neon High) implementó `preview/i18n/` (`config.js`, `es.json`, `en.json`, `I18nContext.jsx`) sin dependencias nuevas, `161/161` claves pareadas, `LOCALE_SEO_CONFIG` preparado para SEO internacional (Etapa 3), detección `localStorage → navegador → es`, actualización dinámica de `<html lang>`, `<title>` y `<meta name="description">`, IDs estables de servicio y validación localizada en `PreviewContactModal.jsx` (`npm.cmd run build` `exit 0`, `dist/` sin `preview/`).
+  - **`mirez-qa-security`** (Gemini 4 Neon High, solo lectura) emitió dictamen **`PASS`** (`0` críticos, `0` altos, `0` medios; `0` textos hardcodeados en español; 4 observaciones bajas opcionales registradas para Etapa 2 definitiva / Etapa 3: persistir `localStorage` solo al cambiar explícitamente, alinear `?lang=`/`/en` en el script inline cuando se active Etapa 3, restringir `isSafeHttpUrl` a `https:` y convertir `logo-nubit.png` a WebP en Etapa 3).
+  - **`browser`** (Gemini Flash) validó las **8 combinaciones** (`ES/EN × Oscuro/Claro × 1280×800 / 390×844`): **8/8 `PASS`**, cambio instantáneo sin recarga (`50 == 50` requests), persistencia `EN` tras recarga, `0` textos sin traducir, navbar en `390×844` en 1 sola fila (`366.4px < 390px`), `0` errores de consola, `0` overflow horizontal, FAQ y validación del modal en inglés verificadas, y Portafolio Nubit intacto (`Visit project` → `https://nubit-tienda.onrender.com/`).
+  - **Documentación permanente del proyecto:** creado [ESTANDAR-BILINGUE.md](file:///c:/Users/Miguel%20Rios/OneDrive/Escritorio/Marca/ESTANDAR-BILINGUE.md).
+- **Estado:** Pendiente de aprobación visual definitiva del director antes de iniciar la implementación real de la Etapa 2 en la página principal (sin iniciar Etapa 3 ni desplegar en Vercel).

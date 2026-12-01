@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "title": "Stage 2 Preview · Mirez Studio",
+    "description": "We build clear, fast business websites and self-managed product catalogs with WhatsApp ordering. Clean design, mobile-first performance, and full control."
+  },
+  "previewBanner": {
+    "ariaLabel": "Isolated preview environment notice",
+    "badge": "Isolated preview",
+    "title": "Stage 2 visual proposal",
+    "unchangedNote": "(the main landing page was not modified)",
+    "backToCurrent": "Back to current version"
+  },
+  "nav": {
+    "ariaLabel": "Main navigation",
+    "mobileAriaLabel": "Mobile menu",
+    "links": {
+      "services": "Services",
+      "portfolio": "Our work",
+      "process": "Our process",
+      "faq": "FAQ"
+    },
+    "cta": "Let's talk",
+    "theme": {
+      "toLight": "Switch to light mode",
+      "toDark": "Switch to dark mode"
+    },
+    "menu": {
+      "open": "Open menu",
+      "close": "Close menu"
+    },
+    "language": {
+      "groupLabel": "Language selector",
+      "switchToEs": "Cambiar idioma a español",
+      "switchToEn": "Switch language to English"
+    }
+  },
+  "hero": {
+    "h1Silver": "Websites and manageable product catalogs ",
+    "h1Accent": "built for your business",
+    "subtitle": "We build clear, fast websites to showcase your services, and self-managed product catalogs to update prices, photos, and receive WhatsApp orders.",
+    "primaryCta": "Tell us about your business",
+    "secondaryCta": "Explore services",
+    "tagline": "Business websites / Manageable catalogs",
+    "portfolioLink": "Featured in our work · Nubit"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Two focused solutions to help your business stand out and sell.",
+    "subtitle": "We build custom digital tools without unnecessary complexity: launch a crisp business website to present your services, or a manageable catalog to update inventory and take orders.",
+    "items": {
+      "paginas-web": {
+        "number": "01",
+        "badge": "Presence & inquiries",
+        "title": "Business websites",
+        "description": "Present your services clearly, highlight your work, and make it effortless for clients to reach out.",
+        "deliverables": [
+          "Tailored design crafted to build trust from the very first impression",
+          "Clear sections showcasing what you offer, past work, and how to reach you",
+          "Direct WhatsApp button, inquiry form, and comfortable mobile reading"
+        ],
+        "calloutLabel": "Best for",
+        "calloutText": "Local businesses, studios, and professionals looking to sharpen their online presence and turn visits into real inquiries.",
+        "tags": ["Custom design", "Mobile & desktop", "Direct contact"],
+        "ctaLabel": "Ask about a business website"
+      },
+      "catalogos-administrables": {
+        "number": "02",
+        "badge": "Admin panel + WhatsApp",
+        "title": "Manageable catalogs",
+        "description": "Showcase your products with clear photos and prices, update availability from your own panel, and receive orders via WhatsApp.",
+        "deliverables": [
+          "Organized product listings with clear photos, details, and up-to-date pricing",
+          "Straightforward panel to add items, edit prices, and toggle stock anytime",
+          "Structured order messages assembled by your customers and sent straight to WhatsApp"
+        ],
+        "calloutLabel": "Live project",
+        "calloutText": "Already running for Nubit in mobile phone retail, combining a self-managed admin panel with direct WhatsApp orders.",
+        "caseAnchorLabel": "See Nubit in our work",
+        "tags": ["Admin panel", "Photos & pricing", "WhatsApp orders"],
+        "ctaLabel": "Ask about a product catalog"
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Our work",
+    "title": "Real projects live in production.",
+    "subtitle": "Active work built to fit each business—helping customers browse effortlessly and place inquiries or orders with zero friction.",
+    "countSingular": "published project",
+    "countPlural": "published projects",
+    "servicesHeading": "Deliverables",
+    "visitProject": "Visit project",
+    "opensInNewTab": "(opens in a new tab)",
+    "similarProjectCta": "Ask about a similar project",
+    "projects": {
+      "nubit": {
+        "category": "Manageable catalog · Mobile phone retail",
+        "name": "Nubit",
+        "description": "An online catalog built for smooth mobile browsing and direct WhatsApp ordering, paired with an admin panel so the store can update prices, photos, and stock anytime.",
+        "services": [
+          "Manageable catalog",
+          "Management panel",
+          "WhatsApp orders"
+        ],
+        "logoAlt": "Nubit logo"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Our process",
+    "title": "Simple, transparent, and guided from start to launch.",
+    "subtitle": "No technical jargon or guesswork: we move step by step so you always know what we are building and how to use it day to day.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "We talk about your business",
+        "description": "You tell us what you offer and how you operate today. Together we decide whether a business website or a manageable catalog fits best."
+      },
+      {
+        "number": "02",
+        "title": "Tailored design & build",
+        "description": "Designed mobile-first for clarity and speed, with real progress previews so we refine every detail together before going live."
+      },
+      {
+        "number": "03",
+        "title": "Launch & full autonomy",
+        "description": "We put your site online ready to share and walk you through updating your panel or content independently."
+      }
+    ],
+    "pillars": [
+      {
+        "id": "autonomia",
+        "title": "Real autonomy",
+        "description": "We hand over a clear, intuitive tool so you can update prices, photos, and availability whenever you need—without relying on anyone."
+      },
+      {
+        "id": "celular",
+        "title": "Built for mobile",
+        "description": "Most of your customers will browse on their phone, so we focus on fast loading, clean readability, and effortless tapping."
+      },
+      {
+        "id": "trato",
+        "title": "Direct collaboration",
+        "description": "We work closely with you from initial idea to launch, focusing strictly on what helps your business win inquiries and orders."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions.",
+    "subtitle": "Still deciding between a business website and a manageable catalog? Here are clear answers to the most common questions.",
+    "items": [
+      {
+        "id": "faq-administrar",
+        "question": "Can I update prices, photos, and availability myself?",
+        "answer": "Yes. Every manageable catalog includes a clean, easy-to-use panel designed for both phone and desktop, so you can edit prices, upload photos, or pause items instantly without external help."
+      },
+      {
+        "id": "faq-pedidos",
+        "question": "How do I receive orders from the catalog?",
+        "answer": "Customers browse your products, pick what they want, and the catalog formats a clean order summary sent straight to your WhatsApp so you can reply and close the sale as usual."
+      },
+      {
+        "id": "faq-inicio",
+        "question": "What do I need ready before we start?",
+        "answer": "Having a clear idea of your services or products is enough to begin. If you already have a logo, photos, or a price list, that helps—and if anything still needs structure, we organize it together during our first conversation."
+      },
+      {
+        "id": "faq-tiempos",
+        "question": "How long does it take to launch my website or catalog?",
+        "answer": "Timelines depend on the scope of each project—a focused business website is different from a full catalog with an admin panel and multiple sections. Before we start, we agree on clear milestones and a realistic schedule."
+      },
+      {
+        "id": "faq-dominio",
+        "question": "Are the domain name and hosting included or billed separately?",
+        "answer": "Before kicking off, we break down every cost transparently with no surprises. We help you choose the right domain name and hosting for your needs so everything stays registered in your name."
+      }
+    ]
+  },
+  "footer": {
+    "eyebrow": "Let's talk",
+    "title": "Ready for a business website or a manageable catalog?",
+    "subtitle": "Reach out and we will explore which solution fits what you offer and how you work today.",
+    "primaryCta": "Tell us about your business",
+    "copy": "Copy",
+    "copied": "Email copied",
+    "copyAriaPrefix": "Copy",
+    "copiedAnnouncement": "Email address copied to clipboard.",
+    "copyright": "Mirez Studio. Business websites and manageable catalogs.",
+    "backToCurrent": "Back to current version"
+  },
+  "modal": {
+    "badge": "Mirez Studio · Preview",
+    "title": "Tell us about your business",
+    "closeAria": "Close form",
+    "serviceLegend": "What does your business need?",
+    "services": {
+      "paginas-web": "Business websites",
+      "catalogos-administrables": "Manageable catalogs",
+      "asesoria": "Not sure yet / I'd like advice"
+    },
+    "fields": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@company.com",
+      "detailsLabel": "Project details",
+      "detailsPlaceholder": "Briefly tell us what your business does and what you would like to showcase or sell..."
+    },
+    "validation": {
+      "nameRequired": "Please enter your name.",
+      "nameMaxLength": "Name cannot exceed 100 characters.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address (for example, name@company.com).",
+      "emailMaxLength": "Email address is too long.",
+      "detailsRequired": "Please tell us a bit about your project before continuing.",
+      "detailsMaxLength": "Project details cannot exceed 2000 characters."
+    },
+    "submit": "Test submission (preview mode)",
+    "isolatedNote": "Isolated environment · No real email sent",
+    "confirmation": {
+      "title": "Simulated confirmation",
+      "greetingNamed": "Thank you, {name}.",
+      "greetingAnonymous": "Thank you.",
+      "summaryBeforeService": "Your inquiry about",
+      "summaryMiddle": "was previewed for",
+      "summaryEnd": ".",
+      "previewNotice": "Preview confirmation only (no real emails are sent from the preview environment).",
+      "backButton": "Back to preview"
+    }
+  }
+}
