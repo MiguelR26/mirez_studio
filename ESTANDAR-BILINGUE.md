@@ -10,7 +10,7 @@ Estándar oficial de internacionalización (i18n) y comunicación bilingüe esta
 - **Voz de marca:** Primera persona del plural en ambos idiomas (*«Creamos…»* / *«We build…»*), con tono profesional, claro, cercano y natural.
 - **Cero traducciones literales ni automáticas:** Prohibido utilizar Google Translate, traducción automática en tiempo real o APIs externas de traducción en el cliente. Cada versión se redacta de forma nativa para clientes locales e internacionales.
 - **Sin regionalismos ni datos inventados:** Evitar voseo o modismos locales en español; no inventar tamaño del equipo, clientes, testimonios, estadísticas ni canales no verificados.
-- **Identidad preservada:** Conservar intactos en todos los idiomas los nombres de marca (`Mirez Studio`, `Nubit`), sus logotipos oficiales, enlaces verificados y correo oficial (`contacto@mirezstudio.com`).
+- **Identidad preservada:** Conservar intactos en todos los idiomas los nombres de marca (`Mirez Studio`, `Nubit`), sus logotipos oficiales, enlaces verificados y correo oficial (`contacto.mirezstudio@gmail.com`).
 
 ### Glosario base de referencia
 

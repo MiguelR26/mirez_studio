@@ -16,8 +16,8 @@ Lista de comprobación obligatoria antes de publicar **Mirez Studio** en `https:
 - [ ] **Variables de entorno en Vercel (nunca en el código cliente):**
   - En Vercel → **Project Settings → Environment Variables** (sin prefijo `VITE_`), configurar para *Preview* y *Production*:
     - [ ] `RESEND_API_KEY`: clave secreta generada en Resend.
-    - [ ] `CONTACT_FROM_EMAIL`: `"Mirez Studio <contacto@mirezstudio.com>"` (remitente sobre el dominio verificado).
-    - [ ] `CONTACT_TO_EMAIL`: `contacto@mirezstudio.com` (bandeja destino real).
+    - [ ] `CONTACT_FROM_EMAIL`: remitente sobre dominio verificado en Resend (o `"Mirez Studio <onboarding@resend.dev>"` únicamente para pruebas iniciales; no usar `@gmail.com` como remitente).
+    - [ ] `CONTACT_TO_EMAIL`: `contacto.mirezstudio@gmail.com` (bandeja destino real).
     - [ ] `ALLOWED_ORIGINS`: `https://mirezstudio.com,https://www.mirezstudio.com`
 - [ ] **Opcional (recomendado para producción): Upstash Redis:**
   - [ ] Crear base Redis gratuita en [Upstash Console](https://console.upstash.com/).
@@ -49,7 +49,7 @@ Despliega primero en una rama o entorno **Vercel Preview** y verifica cada punto
 - [ ] **Prueba real del formulario de contacto y confirmación de llegada efectiva:**
   - [ ] Abrir el formulario en `https://<preview>/` (esperar más de 2 segundos antes de enviar para no activar el filtro anti-bot `MIN_FORM_FILL_MS`).
   - [ ] Enviar una consulta real de prueba y verificar que `/api/contact` responde **`HTTP 200`** con `{ "ok": true, "id": "..." }`.
-  - [ ] **Confirmación en bandeja real:** Abrir directamente el buzón de **`contacto@mirezstudio.com`** (revisando bandeja de entrada y spam) y comprobar que el correo **llegó efectivamente** con remitente, asunto, datos del formulario y botón de respuesta (`Reply-To`) funcionando. *(Importante: que Resend acepte la petición con `200 OK` no sustituye comprobar la llegada real al buzón destino).*
+  - [ ] **Confirmación en bandeja real:** Abrir directamente el buzón de **`contacto.mirezstudio@gmail.com`** (revisando bandeja de entrada y spam) y comprobar que el correo **llegó efectivamente** con remitente, asunto, datos del formulario y botón de respuesta (`Reply-To`) funcionando. *(Importante: que Resend acepte la petición con `200 OK` no sustituye comprobar la llegada real al buzón destino).*
 
 ---
 
@@ -61,7 +61,7 @@ Una vez aprobada la Sección 2 y con autorización expresa del director:
   - [ ] Asignar `mirezstudio.com` (y redirección desde `www.mirezstudio.com` si aplica) al despliegue de producción en Vercel y verificar certificado SSL/HTTPS activo.
 - [ ] **Validación inmediata en dominio final (`https://mirezstudio.com/`):**
   - [ ] Verificar `https://mirezstudio.com/`, `https://mirezstudio.com/en/` y redirección `308` de `https://mirezstudio.com/en` → `/en/`.
-  - [ ] Ejecutar una última prueba real del formulario sobre `https://mirezstudio.com/` y confirmar llegada efectiva a `contacto@mirezstudio.com` (validando también que `ALLOWED_ORIGINS` permite el dominio final).
+  - [ ] Ejecutar una última prueba real del formulario sobre `https://mirezstudio.com/` y confirmar llegada efectiva a `contacto.mirezstudio@gmail.com` (validando también que `ALLOWED_ORIGINS` permite el dominio final).
   - [ ] Probar cómo se ven los enlaces `https://mirezstudio.com/` y `https://mirezstudio.com/en/` al compartirlos en WhatsApp y en **LinkedIn Post Inspector**, confirmando que muestran `og-image-es.png` y `og-image-en.png`.
 - [ ] **Indexación y SEO técnico:**
   - [ ] Confirmar acceso público `200 OK` a `https://mirezstudio.com/robots.txt`.

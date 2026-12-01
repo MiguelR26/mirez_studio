@@ -15,7 +15,7 @@ Sitio web oficial de **Mirez Studio**, desarrollado como aplicación web biling�
   2. **Catálogos administrables** (`catalogos-administrables`)
   *(Además de la opción «No estoy seguro / Quiero asesoría» dentro del modal de contacto).*
 - **Portafolio real:** Presentación del proyecto **Nubit** (`https://nubit-tienda.onrender.com/`), con diseño adaptativo según la cantidad de proyectos publicados.
-- **Formulario de contacto:** Modal accesible (`ContactModal.jsx`) conectado mediante `POST` a `/api/contact`, con envío de correos a través de **Resend** y enlace alternativo directo a `contacto@mirezstudio.com`.
+- **Formulario de contacto:** Modal accesible (`ContactModal.jsx`) conectado mediante `POST` a `/api/contact`, con envío de correos a través de **Resend** y enlace alternativo directo a `contacto.mirezstudio@gmail.com`.
 
 ---
 
@@ -104,7 +104,7 @@ Marca/
 
 2. **Configurar variables de entorno locales (opcional para probar envío real de correos):**
 
-   Copia `.env.example` a `.env` y completa los valores necesarios. Si no configuras `RESEND_API_KEY`, el sitio funcionará normalmente en local, pero al enviar el formulario `/api/contact` responderá con estado `503` (`PROVIDER_NOT_CONFIGURED`) mostrando en pantalla el botón alternativo `mailto:contacto@mirezstudio.com` sin borrar lo que el usuario escribió.
+   Copia `.env.example` a `.env` y completa los valores necesarios. Si no configuras `RESEND_API_KEY`, el sitio funcionará normalmente en local, pero al enviar el formulario `/api/contact` responderá con estado `503` (`PROVIDER_NOT_CONFIGURED`) mostrando en pantalla el botón alternativo `mailto:contacto.mirezstudio@gmail.com` sin borrar lo que el usuario escribió.
 
 3. **Iniciar servidor de desarrollo:**
 
@@ -139,8 +139,8 @@ Todas las variables sensibles residen **exclusivamente en el servidor** (Vercel 
 | Variable | Obligatoria | Descripción |
 |---|---|---|
 | `RESEND_API_KEY` | Sí (para enviar correos) | Clave API generada en Resend (`https://resend.com/api-keys`). |
-| `CONTACT_FROM_EMAIL` | Recomendada | Dirección remitente verificada en Resend. Respaldo en código: `Mirez Studio <contacto@mirezstudio.com>`. |
-| `CONTACT_TO_EMAIL` | Recomendada | Buzón donde se reciben las consultas. Respaldo en código: `contacto@mirezstudio.com`. |
+| `CONTACT_FROM_EMAIL` | Recomendada | Dirección remitente verificada en Resend (dominio propio verificado o `onboarding@resend.dev` en pruebas). Respaldo en código: `Mirez Studio <onboarding@resend.dev>`. |
+| `CONTACT_TO_EMAIL` | Recomendada | Buzón donde se reciben las consultas. Respaldo en código: `contacto.mirezstudio@gmail.com`. |
 | `ALLOWED_ORIGINS` | Recomendada | Orígenes permitidos separados por coma para `POST /api/contact`. Por defecto: `https://mirezstudio.com,https://www.mirezstudio.com`. |
 | `UPSTASH_REDIS_REST_URL` | Opcional | URL REST de Upstash Redis para control de frecuencia distribuido entre instancias serverless en Vercel. |
 | `UPSTASH_REDIS_REST_TOKEN` | Opcional | Token REST de Upstash Redis. Si falta alguna de las dos variables de Upstash, el endpoint usa respaldo automático en memoria por instancia. |
