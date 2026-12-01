@@ -46,7 +46,7 @@ export default function Footer({ onOpenContact }) {
         <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white px-5 py-14 text-center shadow-sm sm:px-12 sm:py-20 dark:border-white/[0.09] dark:bg-[#0B0C10] dark:shadow-none">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-indigo-500/[0.10] blur-[90px] dark:bg-indigo-500/[0.18]"
+            className="pointer-events-none absolute -top-40 left-1/2 h-[380px] w-[720px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.11)_0%,rgba(99,102,241,0.04)_42%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.19)_0%,rgba(99,102,241,0.07)_42%,transparent_72%)]"
           />
           <div
             aria-hidden="true"

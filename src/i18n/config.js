@@ -4,10 +4,23 @@ export const DEFAULT_LOCALE = 'es';
 
 export const LOCALE_STORAGE_KEY = 'mirez-locale';
 
-// Prepared for Stage 3 international SEO without enabling routes yet
+export const SITE_ORIGIN = 'https://mirezstudio.com';
+
 export const LOCALE_SEO_CONFIG = {
-  es: { htmlLang: 'es', hreflang: 'es', pathPrefix: '' },
-  en: { htmlLang: 'en', hreflang: 'en', pathPrefix: '/en' },
+  es: {
+    htmlLang: 'es',
+    hreflang: 'es',
+    pathPrefix: '',
+    path: '/',
+    canonicalUrl: `${SITE_ORIGIN}/`,
+  },
+  en: {
+    htmlLang: 'en',
+    hreflang: 'en',
+    pathPrefix: '/en',
+    path: '/en/',
+    canonicalUrl: `${SITE_ORIGIN}/en/`,
+  },
 };
 
 export function normalizeLocale(raw) {
@@ -16,8 +29,32 @@ export function normalizeLocale(raw) {
   return SUPPORTED_LOCALES.includes(base) ? base : null;
 }
 
+export function getLocaleFromPathname(pathname) {
+  if (typeof pathname !== 'string') return null;
+  const normalized = pathname.trim().toLowerCase();
+  if (normalized === '/en' || normalized.startsWith('/en/')) {
+    return 'en';
+  }
+  return null;
+}
+
 export function detectInitialLocale() {
-  // 1. Explicit user preference stored in localStorage takes priority
+  // 1. Explicit localized route (/en or /en/...) always determines the initial locale
+  try {
+    if (typeof window !== 'undefined' && window.location) {
+      const routeLocale = getLocaleFromPathname(window.location.pathname);
+      if (routeLocale) return routeLocale;
+
+      // 2. Explicit query parameter (?lang=es|en) on root route
+      const params = new URLSearchParams(window.location.search);
+      const queryLocale = normalizeLocale(params.get('lang'));
+      if (queryLocale) return queryLocale;
+    }
+  } catch {
+    // Ignore URL parsing errors
+  }
+
+  // 3. Explicit user preference stored in localStorage
   try {
     const saved = normalizeLocale(localStorage.getItem(LOCALE_STORAGE_KEY));
     if (saved) return saved;
@@ -25,7 +62,7 @@ export function detectInitialLocale() {
     // Ignore storage errors in restricted environments
   }
 
-  // 2. Browser language preference
+  // 4. Browser language preference
   try {
     if (typeof navigator !== 'undefined') {
       const candidates =
@@ -40,21 +77,6 @@ export function detectInitialLocale() {
     }
   } catch {
     // Ignore navigator errors
-  }
-
-  // 3. Stage 3 readiness: fallback check for ?lang= or /en path if no storage/browser match
-  try {
-    if (typeof window !== 'undefined' && window.location) {
-      const params = new URLSearchParams(window.location.search);
-      const queryLocale = normalizeLocale(params.get('lang'));
-      if (queryLocale) return queryLocale;
-
-      if (window.location.pathname.toLowerCase().startsWith('/en')) {
-        return 'en';
-      }
-    }
-  } catch {
-    // Ignore URL parsing errors
   }
 
   return DEFAULT_LOCALE;

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -6,7 +6,8 @@ import Portfolio from './components/Portfolio';
 import Process from './components/Process';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
-import ContactModal from './components/ContactModal';
+
+const ContactModal = lazy(() => import('./components/ContactModal'));
 
 const THEME_STORAGE_KEY = 'mirez-theme';
 
@@ -22,6 +23,7 @@ function getInitialTheme() {
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [contactOpen, setContactOpen] = useState(false);
+  const [contactEverOpened, setContactEverOpened] = useState(false);
   const [selectedServiceId, setSelectedServiceId] = useState('');
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export default function App() {
 
   const handleOpenContact = (serviceId = '') => {
     setSelectedServiceId(serviceId);
+    setContactEverOpened(true);
     setContactOpen(true);
   };
 
@@ -61,11 +64,15 @@ export default function App() {
 
       <Footer onOpenContact={handleOpenContact} />
 
-      <ContactModal
-        isOpen={contactOpen}
-        onClose={() => setContactOpen(false)}
-        initialServiceId={selectedServiceId}
-      />
+      {contactEverOpened && (
+        <Suspense fallback={null}>
+          <ContactModal
+            isOpen={contactOpen}
+            onClose={() => setContactOpen(false)}
+            initialServiceId={selectedServiceId}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import nubitLogo from '../assets/logo-nubit.png';
+import nubitLogo from '../assets/logo-nubit.webp';
 import { FOCUS_RING_SURFACE as focusRing } from '../constants/site';
 import { useI18n } from '../i18n/I18nContext';
 
@@ -31,7 +31,7 @@ function PortfolioProjectCard({ project, isFeaturedSingle, onOpenContact }) {
   const safeUrl = isSafeHttpsUrl(project.url) ? project.url : null;
 
   return (
-    <motion.article
+    <m.article
       initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -147,7 +147,7 @@ function PortfolioProjectCard({ project, isFeaturedSingle, onOpenContact }) {
           </button>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 

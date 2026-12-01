@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { FOCUS_RING as focusRing } from '../constants/site';
 import { useI18n } from '../i18n/I18nContext';
@@ -21,14 +21,14 @@ export default function Hero({ onOpenContact }) {
       id="inicio"
       className="relative overflow-hidden pt-28 pb-6 sm:pt-32 sm:pb-8 lg:pt-36"
     >
-      {/* Sober architectural grid & single ambient glow */}
+      {/* Sober architectural grid & single ambient glow (GPU-friendly radial gradient) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_75%_65%_at_25%_0%,#000_55%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-[12%] h-[420px] w-[680px] rounded-full bg-indigo-500/[0.08] blur-[120px] dark:bg-indigo-500/[0.11]"
+        className="pointer-events-none absolute -top-48 left-[4%] h-[620px] w-[920px] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.08)_0%,rgba(99,102,241,0.03)_42%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.12)_0%,rgba(99,102,241,0.04)_42%,transparent_72%)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
@@ -40,15 +40,15 @@ export default function Hero({ onOpenContact }) {
           </h1>
 
           {/* Subtitle */}
-          <motion.p
+          <m.p
             {...subtleEnter(0.06)}
             className="mt-5 max-w-2xl text-base leading-[1.7] text-zinc-700 sm:mt-6 sm:text-lg lg:text-[19px] dark:text-zinc-300"
           >
             {t('hero.subtitle')}
-          </motion.p>
+          </m.p>
 
           {/* Primary & Secondary CTAs */}
-          <motion.div
+          <m.div
             {...subtleEnter(0.12)}
             className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:items-center"
           >
@@ -70,11 +70,11 @@ export default function Hero({ onOpenContact }) {
             >
               {t('hero.secondaryCta')}
             </a>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Architectural Footer Strip */}
-        <motion.div
+        <m.div
           {...subtleEnter(0.16)}
           className="mt-12 flex flex-col gap-3 border-t border-zinc-200/90 pt-5 sm:mt-14 sm:flex-row sm:items-center sm:justify-between lg:mt-16 dark:border-white/[0.09]"
         >
@@ -92,7 +92,7 @@ export default function Hero({ onOpenContact }) {
               aria-hidden="true"
             />
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

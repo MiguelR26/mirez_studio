@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   X,
   Send,
@@ -385,7 +385,7 @@ export default function ContactModal({ isOpen, onClose, initialServiceId }) {
           aria-labelledby="contact-modal-title"
         >
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -394,7 +394,7 @@ export default function ContactModal({ isOpen, onClose, initialServiceId }) {
           />
 
           {/* Modal Card */}
-          <motion.div
+          <m.div
             ref={modalRef}
             tabIndex={-1}
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -655,7 +655,7 @@ export default function ContactModal({ isOpen, onClose, initialServiceId }) {
                           <p className="font-medium">{serverErrorMessage}</p>
                           <a
                             href={`mailto:${CONTACT_EMAIL}`}
-                            className={`mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded font-semibold text-rose-800 underline underline-offset-2 hover:text-rose-950 dark:text-rose-200 dark:hover:text-white ${focusRing}`}
+                            className={`mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded font-semibold text-rose-800 underline underline-offset-2 hover:text-rose-950 dark:text-rose-200 dark:hover:text-white ${focusRing}`}
                           >
                             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>{t('modal.emailFallbackCta')}</span>
@@ -688,7 +688,7 @@ export default function ContactModal({ isOpen, onClose, initialServiceId }) {
                 </form>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

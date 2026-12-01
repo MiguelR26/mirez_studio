@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { m } from 'framer-motion';
 import { Globe, ShoppingBag, ArrowUpRight, ArrowDown, Check } from 'lucide-react';
 import { FOCUS_RING_SURFACE as focusRing } from '../constants/site';
 import { useI18n } from '../i18n/I18nContext';
@@ -23,36 +23,34 @@ const SERVICE_META = [
 
 function ServiceSpotlightCard({ service, index, onSelect }) {
   const cardRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [hovered, setHovered] = useState(false);
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setCoords({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
   };
 
   const Icon = service.icon;
 
   return (
-    <motion.article
+    <m.article
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
       className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-colors duration-300 hover:border-indigo-300/80 sm:p-8 dark:border-white/[0.09] dark:bg-[#0B0C10] dark:shadow-none dark:hover:border-white/20"
     >
-      {/* Subtle Spotlight */}
+      {/* Subtle Spotlight (CSS variables — zero React re-renders) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300 motion-reduce:hidden"
+        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:hidden"
         style={{
-          opacity: hovered ? 1 : 0,
-          background: `radial-gradient(460px circle at ${coords.x}px ${coords.y}px, rgba(99, 102, 241, 0.10), transparent 65%)`,
+          background:
+            'radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(99, 102, 241, 0.10), transparent 65%)',
         }}
       />
 
@@ -142,7 +140,7 @@ function ServiceSpotlightCard({ service, index, onSelect }) {
           />
         </button>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 

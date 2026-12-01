@@ -15,7 +15,7 @@ export const RATE_LIMIT_MAX = 5;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 export const MIN_FORM_FILL_MS = 1500;
 const FUTURE_TIMESTAMP_TOLERANCE_MS = 60_000;
-const RESEND_TIMEOUT_MS = 8000;
+export const RESEND_TIMEOUT_MS = 6500;
 const UPSTASH_TIMEOUT_MS = 2500;
 
 const rateLimitStore = new Map();
@@ -117,7 +117,7 @@ export function isOriginAllowed(req, env = process.env) {
     return false;
   }
 
-  if (isLocalDevOrigin(candidateOrigin)) {
+  if (env?.VERCEL !== '1' && isLocalDevOrigin(candidateOrigin)) {
     return true;
   }
 
@@ -229,7 +229,11 @@ export async function checkDistributedRateLimit(ip, env = process.env) {
     }
 
     const results = await response.json().catch(() => null);
-    if (!Array.isArray(results) || results.length === 0 || results[0]?.error) {
+    if (
+      !Array.isArray(results) ||
+      results.length < 3 ||
+      results.some((r) => r?.error)
+    ) {
       console.error('[api/contact] Distributed rate limit invalid response', {
         status: response.status,
         code: 'UPSTASH_INVALID_RESPONSE',

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   MessageSquare,
   Layers,
@@ -42,7 +42,7 @@ export default function Process() {
           {steps.map((step, index) => {
             const Icon = STEP_ICONS[index] || MessageSquare;
             return (
-              <motion.li
+              <m.li
                 key={step.number}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export default function Process() {
                     {step.description}
                   </p>
                 </div>
-              </motion.li>
+              </m.li>
             );
           })}
         </ol>

@@ -32,9 +32,11 @@ Estándar oficial de internacionalización (i18n) y comunicación bilingüe esta
 - **IDs estables para entidades dinámicas:** Servicios (`paginas-web`, `catalogos-administrables`, `asesoria`), proyectos del portafolio, preguntas frecuentes y errores de validación se referencian por `id`/clave para que el cambio de idioma en caliente conserve el estado seleccionado.
 - **Cambio instantáneo sin recarga:** Contexto React ligero (`I18nProvider` / `useI18n`) con búsqueda segura (`Object.prototype.hasOwnProperty`) y respaldo automático a `es`.
 - **Detección y persistencia:**
-  1. Preferencia guardada del visitante en `localStorage`.
-  2. Idioma del navegador (`navigator.languages` / `navigator.language`) en la primera visita.
-  3. Español (`es`) como respaldo universal.
+  1. Ruta explícita (`/en` o `/en/...` tiene máxima prioridad para garantizar rastreo consistente e indexación SEO).
+  2. Parámetro de consulta opcional (`?lang=es|en`).
+  3. Preferencia guardada explícitamente por el visitante en `localStorage` (`mirez-locale`).
+  4. Idioma del navegador (`navigator.languages` / `navigator.language`) en la primera visita.
+  5. Español (`es`) como respaldo universal.
 - **Sincronización del documento:** Actualización dinámica de `<html lang="es|en">`, `document.title` y `<meta name="description">`, acompañada de inicialización temprana en `<head>` antes del montaje de React.
 - **Validación de formularios localizada:** Uso de `noValidate` + validación controlada con mensajes traducidos (`role="alert"`, `aria-invalid`, `aria-describedby`) para no depender del idioma del sistema operativo del visitante.
 
@@ -51,12 +53,12 @@ Estándar oficial de internacionalización (i18n) y comunicación bilingüe esta
 
 ---
 
-## 4. Preparación para SEO internacional (Etapa 3)
+## 4. SEO internacional implementado (`/` y `/en/`)
 
-La configuración `LOCALE_SEO_CONFIG` mantiene centralizados `htmlLang`, `hreflang` y `pathPrefix` (`''` para `es`, `'/en'` para `en`) para habilitar sin refactorización profunda:
-- Rutas localizadas (`/`, `/en`).
-- Metadatos independientes (`title`, `description`, Open Graph, `canonical`).
-- Etiquetas `<link rel="alternate" hreflang="es|en|x-default">`.
+La configuración `LOCALE_SEO_CONFIG` mantiene centralizados `htmlLang`, `hreflang` y `pathPrefix` (`''` para `es`, `'/en'` para `en`) respaldados por build multi-página de Vite (`index.html` y `en/index.html`):
+- Rutas localizadas rastreables (`/`, `/en/` con redirección permanente `308` desde `/en`).
+- Metadatos independientes por idioma (`title`, `description`, Open Graph con `og-image-es.png` / `og-image-en.png`, Twitter Cards, `canonical` y JSON-LD).
+- Etiquetas recíprocas `<link rel="alternate" hreflang="es|en|x-default">` en ambos HTML y en `public/sitemap.xml`.
 
 ---
 
