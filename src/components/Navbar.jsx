@@ -7,9 +7,9 @@ export function BrandLogo({ className = '' }) {
   return (
     <a
       href="#inicio"
-      className={`group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-1 ${focusRing} ${className}`}
+      className={`group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-0.5 min-[360px]:gap-2.5 min-[360px]:px-1 ${focusRing} ${className}`}
     >
-      <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white shadow-xs transition-all duration-300 group-hover:border-indigo-400/60 dark:border-white/15 dark:bg-white/[0.04] dark:shadow-[0_0_20px_rgba(99,102,241,0.18)] dark:group-hover:border-indigo-400/40 dark:group-hover:shadow-[0_0_24px_rgba(99,102,241,0.35)]">
+      <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white shadow-xs transition-all duration-300 group-hover:border-indigo-400/60 min-[360px]:h-8 min-[360px]:w-8 dark:border-white/15 dark:bg-white/[0.04] dark:shadow-[0_0_20px_rgba(99,102,241,0.18)] dark:group-hover:border-indigo-400/40 dark:group-hover:shadow-[0_0_24px_rgba(99,102,241,0.35)]">
         <svg
           width="16"
           height="16"
@@ -34,7 +34,7 @@ export function BrandLogo({ className = '' }) {
           />
         </svg>
       </div>
-      <span className="font-display text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-white">
+      <span className="font-display text-[13.5px] font-semibold tracking-tight text-zinc-950 min-[360px]:text-[15px] dark:text-white">
         Mirez
         <span className="font-normal text-zinc-600 dark:text-zinc-400">
           {' '}
@@ -65,7 +65,7 @@ function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('nav.language.groupLabel')}
-      className="inline-flex h-11 shrink-0 items-center rounded-lg border border-zinc-300/90 bg-white px-1 shadow-xs dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none"
+      className="inline-flex h-11 shrink-0 items-center rounded-lg border border-zinc-300/90 bg-white px-0.5 shadow-xs min-[360px]:px-1 dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none"
     >
       {options.map((opt, idx) => {
         const isActive = locale === opt.code;
@@ -77,13 +77,13 @@ function LanguageSwitcher() {
               aria-pressed={isActive}
               aria-label={opt.ariaLabel}
               onClick={() => setLocale(opt.code)}
-              className={`inline-flex h-11 min-w-[34px] cursor-pointer items-center justify-center font-mono text-xs ${focusRing}`}
+              className={`inline-flex h-11 min-w-[28px] cursor-pointer items-center justify-center px-0.5 font-mono text-xs min-[360px]:min-w-[34px] min-[360px]:px-1 ${focusRing}`}
             >
               <span
                 className={
                   isActive
-                    ? 'rounded-[5px] bg-zinc-100 px-1.5 py-1 font-semibold text-zinc-950 dark:bg-white/[0.12] dark:text-white'
-                    : 'rounded-[5px] px-1.5 py-1 font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                    ? 'rounded-[5px] bg-zinc-100 px-1 py-1 font-semibold text-zinc-950 min-[360px]:px-1.5 dark:bg-white/[0.12] dark:text-white'
+                    : 'rounded-[5px] px-1 py-1 font-medium text-zinc-600 transition-colors hover:text-zinc-950 min-[360px]:px-1.5 dark:text-zinc-400 dark:hover:text-white'
                 }
               >
                 {opt.label}
@@ -92,7 +92,7 @@ function LanguageSwitcher() {
             {idx === 0 && (
               <span
                 aria-hidden="true"
-                className="select-none px-0.5 font-mono text-[11px] text-zinc-400 dark:text-zinc-600"
+                className="select-none px-0 font-mono text-[11px] text-zinc-400 min-[360px]:px-0.5 dark:text-zinc-600"
               >
                 /
               </span>
@@ -115,7 +115,7 @@ function ThemeToggleButton({ theme, onToggleTheme }) {
       onClick={onToggleTheme}
       aria-label={label}
       title={label}
-      className={`inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-300/90 bg-white text-zinc-700 shadow-xs transition-colors duration-200 hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-950 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:shadow-none dark:hover:border-white/25 dark:hover:bg-white/[0.08] dark:hover:text-white ${focusRing}`}
+      className={`inline-flex h-11 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-300/90 bg-white text-zinc-700 shadow-xs transition-colors duration-200 hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-950 min-[360px]:w-11 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:shadow-none dark:hover:border-white/25 dark:hover:bg-white/[0.08] dark:hover:text-white ${focusRing}`}
     >
       {isDark ? (
         <Sun className="h-4 w-4" aria-hidden="true" />
@@ -153,6 +153,20 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen || typeof window.matchMedia !== 'function') return;
+    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+    if (mediaQuery.matches) {
+      setMobileOpen(false);
+      return;
+    }
+    const handleViewportChange = (e) => {
+      if (e.matches) setMobileOpen(false);
+    };
+    mediaQuery.addEventListener('change', handleViewportChange);
+    return () => mediaQuery.removeEventListener('change', handleViewportChange);
+  }, [mobileOpen]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
@@ -162,12 +176,12 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
             : 'border-b border-transparent bg-[#F8F9FC]/70 backdrop-blur-md dark:bg-[#060608]/60'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1.5 px-3 min-[360px]:gap-2 min-[360px]:px-4 sm:gap-3 sm:px-6">
           <BrandLogo />
 
           <nav
             aria-label={t('nav.ariaLabel')}
-            className="hidden items-center gap-5 md:flex lg:gap-7"
+            className="hidden items-center lg:flex lg:gap-5 xl:gap-8"
           >
             {navLinks.map((link) => (
               <a
@@ -181,13 +195,13 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
           </nav>
 
           {/* Desktop Controls: LanguageSwitcher -> ThemeToggleButton -> CTA */}
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2 lg:flex xl:gap-2.5">
             <LanguageSwitcher />
             <ThemeToggleButton theme={theme} onToggleTheme={onToggleTheme} />
             <button
               type="button"
               onClick={() => onOpenContact('')}
-              className={`group inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-900 bg-zinc-950 px-5 text-sm font-medium text-white transition-all duration-200 hover:bg-zinc-800 dark:border-white/15 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${focusRing}`}
+              className={`group inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-900 bg-zinc-950 px-4 text-sm font-medium text-white transition-all duration-200 hover:bg-zinc-800 xl:px-5 dark:border-white/15 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${focusRing}`}
             >
               <span>{t('nav.cta')}</span>
               <ArrowUpRight
@@ -198,7 +212,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
           </div>
 
           {/* Mobile Controls: LanguageSwitcher -> ThemeToggleButton -> Menu */}
-          <div className="flex items-center gap-1.5 md:hidden">
+          <div className="flex items-center gap-1 min-[360px]:gap-1.5 lg:hidden">
             <LanguageSwitcher />
             <ThemeToggleButton theme={theme} onToggleTheme={onToggleTheme} />
             <button
@@ -207,7 +221,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className={`inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-300/90 bg-white text-zinc-700 shadow-xs transition-colors hover:bg-zinc-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:shadow-none dark:hover:bg-white/[0.08] ${focusRing}`}
+              className={`inline-flex h-11 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-300/90 bg-white text-zinc-700 shadow-xs transition-colors hover:bg-zinc-100 min-[360px]:w-11 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:shadow-none dark:hover:bg-white/[0.08] ${focusRing}`}
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -222,7 +236,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenContact }) {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="border-b border-zinc-200 bg-white/98 px-6 py-5 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-[#0A0A0E]/98 dark:shadow-none md:hidden"
+          className="border-b border-zinc-200 bg-white/98 px-4 py-5 shadow-lg backdrop-blur-xl sm:px-6 lg:hidden dark:border-white/10 dark:bg-[#0A0A0E]/98 dark:shadow-none"
         >
           <nav
             aria-label={t('nav.mobileAriaLabel')}
